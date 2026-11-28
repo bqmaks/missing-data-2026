@@ -117,7 +117,7 @@ Little, R. J. A., & Rubin, D. B. (2019).\
 - При наличии пропусков оцениваем параметры по наблюдаемым значениям.
   - Восстановление каждой ячейки с пропуском не является самостоятельной целью анализа.
 - Требования к методу оценки:
-  - **Несмещенность:** [В среднем по повторным выборкам оценка равна истинному значению параметра ($\mathbb{E}[\hat{\theta}] = \theta$).]{.requirement-detail}
+  - **Несмещенность:** [В среднем по повторным выборкам оценка равна истинному значению параметра ($\mathrm{E}[\hat{\theta}] = \theta$).]{.requirement-detail}
   - **Эффективность:** [Используем всю доступную информацию для уменьшения дисперсии оценок.]{.requirement-detail}
   - **Валидные оценки неопределенности:** [Корректные стандартные ошибки, доверительные интервалы и тестовые процедуры с учетом неопределенности из-за пропусков.]{.requirement-detail}
 :::
@@ -376,7 +376,7 @@ $Y_1\perp Y_2\mid Y_3\iff f(y_1\mid y_2,y_3)=f(y_1\mid y_3)$
 
 :::: {.formula-list}
 ::: {.formula-term}
-**Условное ожидание**
+**Условное матожидание**
 :::
 ::: {.formula-body}
 $\mathrm E(Y_2\mid Y_1=y_1)=\displaystyle\int y_2\,f(y_2\mid y_1)\,dy_2$ – функция от $y_1$
@@ -395,7 +395,7 @@ $\mathrm E(Y_2^2\mid Y_1)=\operatorname{Var}(Y_2\mid Y_1)+\mathrm E(Y_2\mid Y_1)
 [(6)]{.fno}
 :::
 ::: {.formula-term}
-**Закон повторного ожидания**
+**Закон повторных матожиданий**
 :::
 ::: {.formula-body}
 $\mathrm E(Y_2)=\mathrm E\big[\mathrm E(Y_2\mid Y_1)\big]$
@@ -406,9 +406,9 @@ $\mathrm E(Y_2)=\mathrm E\big[\mathrm E(Y_2\mid Y_1)\big]$
 ::::
 
 ::: {.notes}
-- (5) Условное ожидание. Регрессия – это условное среднее E(Y | X): слайды «Параметризации двумерного нормального распределения» и DGP. Q-функция EM – условное ожидание логарифма правдоподобия полных данных по Y_mis при данных Y_obs (слайды EM, следующее занятие).
+- (5) Условное матожидание. Регрессия – это условное среднее E(Y | X): слайды «Параметризации двумерного нормального распределения» и DGP. Q-функция EM – условное ожидание логарифма правдоподобия полных данных по Y_mis при данных Y_obs (слайды EM, следующее занятие).
 - (6) Дисперсия. Равенство E(Y² | X) = Var(Y | X) + E(Y | X)² используется на E-шаге для второго момента (EM).
-- (7) Закон повторного ожидания. μ_САД = E[E(САД | ИМТ)] = β₀ + β₁ μ_ИМТ – оценка ММП среднего САД; IPW на бинарном примере – общее среднее как сумма средних групп с долями групп.
+- (7) Закон повторных матожиданий. μ_САД = E[E(САД | ИМТ)] = β₀ + β₁ μ_ИМТ – оценка ММП среднего САД; IPW на бинарном примере – общее среднее как сумма средних групп с долями групп.
 - Математическое ожидание E g(Y) и разложение дисперсии убраны с этого слайда 2026-11-26 как не используемые в выводах (D70).
 :::
 
@@ -513,7 +513,7 @@ $$\operatorname{Var}(Y_1\mid Y_2)=\sigma_{1\mid2}^2=\sigma_1^2\,(1-\rho^2)$$
 $$
 \begin{bmatrix}X^{(i)}\\Y^{(i)}\end{bmatrix}
 =\begin{bmatrix}\mathrm{ИМТ}^{(i)}\\\mathrm{САД}^{(i)}\end{bmatrix}
-\overset{\mathrm{iid}}{\sim}\mathcal N_2\!\left(
+\overset{\text{i.i.d.}}{\sim}\mathcal N_2\!\left(
 \begin{bmatrix}27\\135\end{bmatrix},
 \begin{bmatrix}16&36\\36&225\end{bmatrix}\right),\qquad n=1000.
 $$
@@ -1843,14 +1843,14 @@ n = 100, θ = 0.30, 3000 репликаций, seed 20261152; числа пол�
 
 ## Maximum likelihood estimation {#ml-bvn-canonical .compact .left-math}
 
-[Двумерное нормальное, пропуски в САД (MAR): каноническая параметризация]{.ml-subhead}
+[Двумерное нормальное, пропуски в САД (MAR): моментная параметризация]{.ml-subhead}
 
 $$\bigl(x^{(i)},y^{(i)}\bigr)^{\top}\overset{\text{i.i.d.}}{\sim}\mathcal N_2(\boldsymbol\mu,\Sigma),\qquad\theta=(\boldsymbol\mu,\Sigma)$$
 
 ::: {.with-ref}
 $$L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})=
-\underbrace{\prod_{i:\,M^{(i)}=0}f\bigl(x^{(i)},y^{(i)}\mid\boldsymbol\mu,\Sigma\bigr)}_{n_{\mathrm{obs}}=`r sum(!ex$masks$MAR)`\ \text{полных пар}}\;
-\underbrace{\prod_{i:\,M^{(i)}=1}f\bigl(x^{(i)}\mid\mu_{\text{ИМТ}},\sigma^2_{\text{ИМТ}}\bigr)}_{n-n_{\mathrm{obs}}=`r sum(ex$masks$MAR)`\ \text{строк только с ИМТ}}$$
+\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=0}f\bigl(x^{(i)},y^{(i)}\mid\boldsymbol\mu,\Sigma\bigr)}_{n_{\mathrm{obs}}=`r sum(!ex$masks$MAR)`\ \text{полных пар}}\;
+\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=1}f\bigl(x^{(i)}\mid\mu_{\text{ИМТ}},\sigma^2_{\text{ИМТ}}\bigr)}_{n-n_{\mathrm{obs}}=`r sum(ex$masks$MAR)`\ \text{строк только с ИМТ}}$$
 
 [(1, 3)]{.eq-ref}
 :::
@@ -1861,7 +1861,7 @@ x⁽ⁱ⁾ – ИМТ, y⁽ⁱ⁾ – САД; пропуски только в �
 строка с пропущенным САД – только маргинальную плотность ИМТ (интеграл двумерной
 плотности по пропущенному САД). Строки без САД не отбрасываются: они несут информацию
 о μ_ИМТ и σ²_ИМТ, а через корреляцию – и о параметрах САД.
-В канонической параметризации (μ, Σ) параметры входят в оба множителя, и максимум
+В моментной параметризации (μ, Σ) параметры входят в оба множителя, и максимум
 ищут численно или EM-алгоритмом. Следующий слайд показывает, что в регрессионной
 параметризации правдоподобие распадается на независимые блоки с явным решением.
 Anderson (1957), Maximum likelihood estimates for a multivariate normal distribution
@@ -1883,7 +1883,7 @@ f\bigl(y\mid x,\beta_0,\beta_1,\sigma^2_{\text{САД}\mid\text{ИМТ}}\bigr),\
 ::: {.with-ref}
 $$L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})=
 \underbrace{\prod_{i=1}^{n}f\bigl(x^{(i)}\mid\mu_{\text{ИМТ}},\sigma^2_{\text{ИМТ}}\bigr)}_{n=1000}\;
-\underbrace{\prod_{i:\,M^{(i)}=0}f\bigl(y^{(i)}\mid x^{(i)},\beta_0,\beta_1,\sigma^2_{\text{САД}\mid\text{ИМТ}}\bigr)}_{n_{\mathrm{obs}}=`r sum(!ex$masks$MAR)`}$$
+\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=0}f\bigl(y^{(i)}\mid x^{(i)},\beta_0,\beta_1,\sigma^2_{\text{САД}\mid\text{ИМТ}}\bigr)}_{n_{\mathrm{obs}}=`r sum(!ex$masks$MAR)`}$$
 
 [(3)]{.eq-ref}
 :::
@@ -1930,9 +1930,9 @@ f\bigl(x\mid y,\beta_0,\beta_1,\sigma^2_{\text{ИМТ}\mid\text{САД}}\bigr),\
 
 ::: {.with-ref}
 $$\begin{aligned}
-L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&\underbrace{\prod_{i:\,M^{(i)}=0}f\bigl(y^{(i)}\mid\mu_{\text{САД}},\sigma^2_{\text{САД}}\bigr)\,
+L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=0}f\bigl(y^{(i)}\mid\mu_{\text{САД}},\sigma^2_{\text{САД}}\bigr)\,
 f\bigl(x^{(i)}\mid y^{(i)},\beta_0,\beta_1,\sigma^2_{\text{ИМТ}\mid\text{САД}}\bigr)}_{n_{\mathrm{obs}}=`r sum(!ex$masks$MAR)`\ \text{полных пар}}\\
-&\times\underbrace{\prod_{i:\,M^{(i)}=1}\int f\bigl(y\mid\mu_{\text{САД}},\sigma^2_{\text{САД}}\bigr)\,
+&\times\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=1}\int f\bigl(y\mid\mu_{\text{САД}},\sigma^2_{\text{САД}}\bigr)\,
 f\bigl(x^{(i)}\mid y,\beta_0,\beta_1,\sigma^2_{\text{ИМТ}\mid\text{САД}}\bigr)\,dy}_{n-n_{\mathrm{obs}}=`r sum(ex$masks$MAR)`\ \text{строк без САД}}
 \end{aligned}$$
 
@@ -1942,7 +1942,7 @@ f\bigl(x^{(i)}\mid y,\beta_0,\beta_1,\sigma^2_{\text{ИМТ}\mid\text{САД}}\b
 $$\int f(y)\,f\bigl(x^{(i)}\mid y\bigr)\,dy=
 f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{САД}}+\sigma^2_{\text{ИМТ}\mid\text{САД}}\bigr)$$
 
-- Параметры входят в оба множителя: аналитического решения нет.
+- Параметры входят в оба множителя.
 - Пересчет по инвариантности:
 
 ::: {.with-ref}
