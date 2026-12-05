@@ -580,11 +580,12 @@ html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
 .reveal #rubin-typology .typology-ignorable p { font-size: 28px; font-weight: 400; color: #1a1a1a; line-height: 1.45; }
 
 /* D102: m-graphs (Mohan, Pearl 2021) – три DAG механизмов. Наблюдаемые полностью узлы
-   залиты синим #006CC2, частично наблюдаемый Y – без заливки, черным (полное Y – черное, D63).
+   X и M залиты синим #006CC2, Y – красным #B61A51 (цвет пропусков, D104); Y* – квадрат без заливки
+   с синей рамкой и синей буквой (D104); подписи MCAR, MAR, MNAR черные (D104).
    Узлы и стрелки оформлены атрибутами SVG в index.qmd: селекторы не доходят до копий <use>. */
 .reveal #m-graphs .mgraph-figure { margin: 12px 0 0; width: 100%; }
 .reveal #m-graphs svg.mgraph { display: block; width: 100%; height: auto; overflow: visible; }
-.reveal #m-graphs .mgraph-title { font-size: 30px; font-weight: 700; fill: var(--course-observed); text-anchor: middle; }
+.reveal #m-graphs .mgraph-title { font-size: 30px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
 .reveal #m-graphs .definition-source { margin-top: 18px; font-size: 22px; line-height: 1.4; color: #536574; text-align: center; }
 .reveal #m-graphs .definition-source p { margin: 0; }
 
