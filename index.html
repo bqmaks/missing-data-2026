@@ -348,7 +348,7 @@
 </ul></li>
 <li class="fragment">Требования к методу оценки:
 <ul>
-<li class="fragment"><strong>Несмещенность:</strong> <span class="requirement-detail">В среднем по повторным выборкам оценка равна истинному значению параметра (<span class="math inline">\(\mathbb{E}[\hat{\theta}] = \theta\)</span>).</span></li>
+<li class="fragment"><strong>Несмещенность:</strong> <span class="requirement-detail">В среднем по повторным выборкам оценка равна истинному значению параметра (<span class="math inline">\(\mathrm{E}[\hat{\theta}] = \theta\)</span>).</span></li>
 <li class="fragment"><strong>Эффективность:</strong> <span class="requirement-detail">Используем всю доступную информацию для уменьшения дисперсии оценок.</span></li>
 <li class="fragment"><strong>Валидные оценки неопределенности:</strong> <span class="requirement-detail">Корректные стандартные ошибки, доверительные интервалы и тестовые процедуры с учетом неопределенности из-за пропусков.</span></li>
 </ul></li>
@@ -594,7 +594,7 @@ General
 <h2>Необходимый минимум из теории вероятностей</h2>
 <div class="formula-list">
 <div class="formula-term">
-<p><strong>Условное ожидание</strong></p>
+<p><strong>Условное матожидание</strong></p>
 </div>
 <div class="formula-body">
 <p><span class="math inline">\(\mathrm E(Y_2\mid Y_1=y_1)=\displaystyle\int y_2\,f(y_2\mid y_1)\,dy_2\)</span> – функция от <span class="math inline">\(y_1\)</span></p>
@@ -612,7 +612,7 @@ General
 <p><span class="fno">(6)</span></p>
 </div>
 <div class="formula-term">
-<p><strong>Закон повторного ожидания</strong></p>
+<p><strong>Закон повторных матожиданий</strong></p>
 </div>
 <div class="formula-body">
 <p><span class="math inline">\(\mathrm E(Y_2)=\mathrm E\big[\mathrm E(Y_2\mid Y_1)\big]\)</span></p>
@@ -624,13 +624,13 @@ General
 <aside class="notes">
 <ul>
 <li><ol start="5" type="1">
-<li>Условное ожидание. Регрессия – это условное среднее E(Y | X): слайды «Параметризации двумерного нормального распределения» и DGP. Q-функция EM – условное ожидание логарифма правдоподобия полных данных по Y_mis при данных Y_obs (слайды EM, следующее занятие).</li>
+<li>Условное матожидание. Регрессия – это условное среднее E(Y | X): слайды «Параметризации двумерного нормального распределения» и DGP. Q-функция EM – условное ожидание логарифма правдоподобия полных данных по Y_mis при данных Y_obs (слайды EM, следующее занятие).</li>
 </ol></li>
 <li><ol start="6" type="1">
 <li>Дисперсия. Равенство E(Y² | X) = Var(Y | X) + E(Y | X)² используется на E-шаге для второго момента (EM).</li>
 </ol></li>
 <li><ol start="7" type="1">
-<li>Закон повторного ожидания. μ_САД = E[E(САД | ИМТ)] = β₀ + β₁ μ_ИМТ – оценка ММП среднего САД; IPW на бинарном примере – общее среднее как сумма средних групп с долями групп.</li>
+<li>Закон повторных матожиданий. μ_САД = E[E(САД | ИМТ)] = β₀ + β₁ μ_ИМТ – оценка ММП среднего САД; IPW на бинарном примере – общее среднее как сумма средних групп с долями групп.</li>
 </ol></li>
 <li>Математическое ожидание E g(Y) и разложение дисперсии убраны с этого слайда 2026-11-26 как не используемые в выводах (D70).</li>
 </ul>
@@ -745,7 +745,7 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <p><span class="math display">\[
 \begin{bmatrix}X^{(i)}\\Y^{(i)}\end{bmatrix}
 =\begin{bmatrix}\mathrm{ИМТ}^{(i)}\\\mathrm{САД}^{(i)}\end{bmatrix}
-\overset{\mathrm{iid}}{\sim}\mathcal N_2\!\left(
+\overset{\text{i.i.d.}}{\sim}\mathcal N_2\!\left(
 \begin{bmatrix}27\\135\end{bmatrix},
 \begin{bmatrix}16&amp;36\\36&amp;225\end{bmatrix}\right),\qquad n=1000.
 \]</span></p>
@@ -998,6 +998,76 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 </div>
 <aside class="notes">
 <p>MCAR: пропуски не зависят от значений данных. MAR: после учета наблюдаемого зависимость от скрытого исчезает. MNAR: зависимость сохраняется после учета наблюдаемого. Неравенство в формуле MNAR означает, что равенство MAR нарушается хотя бы для некоторых значений Y_mis: вероятность пропуска зависит от ненаблюдаемых значений и после учета Y_obs. MCAR – частный случай MAR. MAR и MNAR нельзя различить только по наблюдаемым данным без дополнительных предположений. Типология Рубина (1976). Потеря пробирки независимо от измеряемых характеристик иллюстрирует MCAR. Для MAR важно условие «после учета Y_obs», а не отсутствие любой связи с пропущенной переменной. Вместо MNAR в литературе встречается обозначение NMAR; Little и Rubin в третьем издании перешли от NMAR к MNAR (2019, примечание 1 к главе 1, с. 28). Ignorable ≈ MCAR, MAR; Non-ignorable ≈ MNAR. Знак ≈, а не =: механизм игнорируем для вывода по правдоподобию, если пропуски MAR (в том числе MCAR) и параметры θ и ψ разделимы (Little и Rubin 2019, Theorem 6.1A, с. 117; подробно – на слайдах ММП). MAR при неразделимых θ и ψ формально не игнорируем; MNAR всегда неигнорируем: механизм нужно моделировать вместе с данными.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="m-graphs" class="slide level2">
+<h2>Missingness graphs (m-graphs)</h2>
+<figure class="mgraph-figure">
+  <svg class="mgraph" viewbox="0 0 1440 530" role="img" aria-label="Три m-графа: MCAR – в индикатор пропуска M не входит ни одна стрелка; MAR – стрелка X → M; MNAR – стрелки X → M и Y → M. Во всех графах X → Y, Y → Y* и M → Y*.">
+    <defs>
+      <marker id="mgraph-arrow" viewbox="0 0 10 10" refx="10" refy="5" markerwidth="5" markerheight="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#555"></path>
+      </marker>
+      <!-- Оформление – атрибутами: CSS-селекторы не доходят до копий внутри <use>. -->
+      <g id="mgraph-common">
+        <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="112" y1="110" x2="326" y2="110"></line>
+        <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="352.9" y1="148.4" x2="307.1" y2="251.6"></line>
+        <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="352.9" y1="431.6" x2="307.1" y2="328.4"></line>
+      </g>
+      <g id="mgraph-nodes" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="36" text-anchor="middle" dominant-baseline="central">
+        <circle fill="#006CC2" stroke="#006CC2" stroke-width="3" cx="70" cy="110" r="36"></circle>
+        <text fill="#fff" x="70" y="110">X</text>
+        <circle fill="#fff" stroke="#1a1a1a" stroke-width="3" cx="370" cy="110" r="36"></circle>
+        <text fill="#1a1a1a" x="370" y="110">Y</text>
+        <circle fill="#006CC2" stroke="#006CC2" stroke-width="3" cx="290" cy="290" r="36"></circle>
+        <text fill="#fff" x="286" y="292">Y<tspan font-size="26" font-style="normal" dx="3" dy="-12">*</tspan></text>
+        <circle fill="#006CC2" stroke="#006CC2" stroke-width="3" cx="370" cy="470" r="36"></circle>
+        <text fill="#fff" x="370" y="470">M</text>
+      </g>
+    </defs>
+    <g>
+      <text class="mgraph-title" x="220" y="34">MCAR</text>
+      <use href="#mgraph-common"></use>
+      <use href="#mgraph-nodes"></use>
+    </g>
+    <g transform="translate(500 0)">
+      <text class="mgraph-title" x="220" y="34">MAR</text>
+      <use href="#mgraph-common"></use>
+      <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="96.9" y1="142.3" x2="343.1" y2="437.7"></line>
+      <use href="#mgraph-nodes"></use>
+    </g>
+    <g transform="translate(1000 0)">
+      <text class="mgraph-title" x="220" y="34">MNAR</text>
+      <use href="#mgraph-common"></use>
+      <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="96.9" y1="142.3" x2="343.1" y2="437.7"></line>
+      <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="370" y1="152" x2="370" y2="428"></line>
+      <use href="#mgraph-nodes"></use>
+    </g>
+  </svg>
+</figure>
+<div class="definition-source">
+<p>Mohan, K., &amp; Pearl, J. (2021). Graphical models for processing missing data. <em>Journal of the American Statistical Association</em>, 116(534), 1023–1037.</p>
+</div>
+<aside class="notes">
+<ul>
+<li>Механизмы пропусков можно изобразить направленными ациклическими графами (DAG). Такой граф для неполных данных Мохан и Перл называют m-graph (missingness graph). Слайд взят из прежней редакции лекции («Модель Pearl, Mohan (2020)»); год исправлен по журнальной публикации (2021, препринт arXiv:1801.03583 – 2018).</li>
+<li>Узлы: X – переменная без пропусков (в нашем примере ИМТ); Y – переменная с пропусками (САД); M – индикатор пропуска Y (M = 1 – пропуск, как на слайде нотации); Y* – то, что мы видим в таблице: Y* = Y при M = 0 и Y* = NA при M = 1. Синяя заливка – переменные наблюдаются полностью; Y без заливки – наблюдается частично.</li>
+<li>Стрелки Y → Y* и M → Y* одинаковы во всех трех графах: они описывают, как из полных данных и индикатора получается наблюдаемая таблица. Механизм задают стрелки, входящие в M.</li>
+<li>MCAR: в M не входит ни одна стрелка, M ⊥ (X, Y).</li>
+<li>MAR: стрелка X → M; при фиксированном X индикатор M не зависит от Y: M ⊥ Y | X. Когда пропуски только в одной переменной Y, это и есть MAR: вероятность пропуска зависит только от наблюдаемого X.</li>
+<li>MNAR: стрелка Y → M; зависимость M от Y сохраняется и при фиксированном X.</li>
+<li>По графам видно, что MCAR – частный случай MAR: если убрать стрелку X → M, MAR-граф превращается в MCAR-граф.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2465,16 +2535,16 @@ MNAR</th>
 </section>
 <section id="ml-bvn-canonical" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
-<p><span class="ml-subhead">Двумерное нормальное, пропуски в САД (MAR): каноническая параметризация</span></p>
+<p><span class="ml-subhead">Двумерное нормальное, пропуски в САД (MAR): моментная параметризация</span></p>
 <p><span class="math display">\[\bigl(x^{(i)},y^{(i)}\bigr)^{\top}\overset{\text{i.i.d.}}{\sim}\mathcal N_2(\boldsymbol\mu,\Sigma),\qquad\theta=(\boldsymbol\mu,\Sigma)\]</span></p>
 <div class="with-ref">
 <p><span class="math display">\[L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})=
-\underbrace{\prod_{i:\,M^{(i)}=0}f\bigl(x^{(i)},y^{(i)}\mid\boldsymbol\mu,\Sigma\bigr)}_{n_{\mathrm{obs}}=649\ \text{полных пар}}\;
-\underbrace{\prod_{i:\,M^{(i)}=1}f\bigl(x^{(i)}\mid\mu_{\text{ИМТ}},\sigma^2_{\text{ИМТ}}\bigr)}_{n-n_{\mathrm{obs}}=351\ \text{строк только с ИМТ}}\]</span></p>
+\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=0}f\bigl(x^{(i)},y^{(i)}\mid\boldsymbol\mu,\Sigma\bigr)}_{n_{\mathrm{obs}}=649\ \text{полных пар}}\;
+\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=1}f\bigl(x^{(i)}\mid\mu_{\text{ИМТ}},\sigma^2_{\text{ИМТ}}\bigr)}_{n-n_{\mathrm{obs}}=351\ \text{строк только с ИМТ}}\]</span></p>
 <p><span class="eq-ref">(1, 3)</span></p>
 </div>
 <aside class="notes">
-<p>x⁽ⁱ⁾ – ИМТ, y⁽ⁱ⁾ – САД; пропуски только в САД, механизм MAR (сквозная выборка). Вклад наблюдений в правдоподобие различен: полная пара дает двумерную плотность, строка с пропущенным САД – только маргинальную плотность ИМТ (интеграл двумерной плотности по пропущенному САД). Строки без САД не отбрасываются: они несут информацию о μ_ИМТ и σ²_ИМТ, а через корреляцию – и о параметрах САД. В канонической параметризации (μ, Σ) параметры входят в оба множителя, и максимум ищут численно или EM-алгоритмом. Следующий слайд показывает, что в регрессионной параметризации правдоподобие распадается на независимые блоки с явным решением. Anderson (1957), Maximum likelihood estimates for a multivariate normal distribution when some observations are missing.</p>
+<p>x⁽ⁱ⁾ – ИМТ, y⁽ⁱ⁾ – САД; пропуски только в САД, механизм MAR (сквозная выборка). Вклад наблюдений в правдоподобие различен: полная пара дает двумерную плотность, строка с пропущенным САД – только маргинальную плотность ИМТ (интеграл двумерной плотности по пропущенному САД). Строки без САД не отбрасываются: они несут информацию о μ_ИМТ и σ²_ИМТ, а через корреляцию – и о параметрах САД. В моментной параметризации (μ, Σ) параметры входят в оба множителя, и максимум ищут численно или EM-алгоритмом. Следующий слайд показывает, что в регрессионной параметризации правдоподобие распадается на независимые блоки с явным решением. Anderson (1957), Maximum likelihood estimates for a multivariate normal distribution when some observations are missing.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2499,7 +2569,7 @@ f\bigl(y\mid x,\beta_0,\beta_1,\sigma^2_{\text{САД}\mid\text{ИМТ}}\bigr),\
 <div class="with-ref">
 <p><span class="math display">\[L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})=
 \underbrace{\prod_{i=1}^{n}f\bigl(x^{(i)}\mid\mu_{\text{ИМТ}},\sigma^2_{\text{ИМТ}}\bigr)}_{n=1000}\;
-\underbrace{\prod_{i:\,M^{(i)}=0}f\bigl(y^{(i)}\mid x^{(i)},\beta_0,\beta_1,\sigma^2_{\text{САД}\mid\text{ИМТ}}\bigr)}_{n_{\mathrm{obs}}=649}\]</span></p>
+\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=0}f\bigl(y^{(i)}\mid x^{(i)},\beta_0,\beta_1,\sigma^2_{\text{САД}\mid\text{ИМТ}}\bigr)}_{n_{\mathrm{obs}}=649}\]</span></p>
 <p><span class="eq-ref">(3)</span></p>
 </div>
 <ul>
@@ -2536,9 +2606,9 @@ f\bigl(x\mid y,\beta_0,\beta_1,\sigma^2_{\text{ИМТ}\mid\text{САД}}\bigr),\
 </div>
 <div class="with-ref">
 <p><span class="math display">\[\begin{aligned}
-L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)}=0}f\bigl(y^{(i)}\mid\mu_{\text{САД}},\sigma^2_{\text{САД}}\bigr)\,
+L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=0}f\bigl(y^{(i)}\mid\mu_{\text{САД}},\sigma^2_{\text{САД}}\bigr)\,
 f\bigl(x^{(i)}\mid y^{(i)},\beta_0,\beta_1,\sigma^2_{\text{ИМТ}\mid\text{САД}}\bigr)}_{n_{\mathrm{obs}}=649\ \text{полных пар}}\\
-&amp;\times\underbrace{\prod_{i:\,M^{(i)}=1}\int f\bigl(y\mid\mu_{\text{САД}},\sigma^2_{\text{САД}}\bigr)\,
+&amp;\times\underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=1}\int f\bigl(y\mid\mu_{\text{САД}},\sigma^2_{\text{САД}}\bigr)\,
 f\bigl(x^{(i)}\mid y,\beta_0,\beta_1,\sigma^2_{\text{ИМТ}\mid\text{САД}}\bigr)\,dy}_{n-n_{\mathrm{obs}}=351\ \text{строк без САД}}
 \end{aligned}\]</span></p>
 <p><span class="eq-ref">(1, 3)</span></p>
@@ -2546,7 +2616,7 @@ f\bigl(x^{(i)}\mid y,\beta_0,\beta_1,\sigma^2_{\text{ИМТ}\mid\text{САД}}\b
 <p><span class="math display">\[\int f(y)\,f\bigl(x^{(i)}\mid y\bigr)\,dy=
 f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{САД}}+\sigma^2_{\text{ИМТ}\mid\text{САД}}\bigr)\]</span></p>
 <ul>
-<li>Параметры входят в оба множителя: аналитического решения нет.</li>
+<li>Параметры входят в оба множителя.</li>
 <li>Пересчет по инвариантности:</li>
 </ul>
 <div class="with-ref">

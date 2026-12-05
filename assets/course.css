@@ -498,6 +498,9 @@ html.print-pdf .reveal .references li { margin-bottom: .5em !important; line-hei
 html.print-pdf .reveal .references li p { margin: 0 !important; line-height: 1.25 !important; }
 html.print-pdf .reveal .widget-print img { max-height: 550px; width: auto !important; margin: 0 auto; }
 html.print-pdf .reveal .widget-print .cell-output-display { text-align: center; }
+/* Пошаговые списки (текущий пункт черный, прежние серые): в PDF все пункты видны сразу,
+   поэтому печатаем их черными (D102). */
+html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
 
 /* Missingness mechanisms: определение и две записи механизма. */
 .reveal #mechanisms .math.display { font-size: 34px; }
@@ -575,6 +578,15 @@ html.print-pdf .reveal .widget-print .cell-output-display { text-align: center; 
 /* D82, D83: один узкий блок игнорируемости внизу – две строки обычным черным текстом. */
 .reveal #rubin-typology .typology-ignorable { padding: 6px 20px 8px; }
 .reveal #rubin-typology .typology-ignorable p { font-size: 28px; font-weight: 400; color: #1a1a1a; line-height: 1.45; }
+
+/* D102: m-graphs (Mohan, Pearl 2021) – три DAG механизмов. Наблюдаемые полностью узлы
+   залиты синим #006CC2, частично наблюдаемый Y – без заливки, черным (полное Y – черное, D63).
+   Узлы и стрелки оформлены атрибутами SVG в index.qmd: селекторы не доходят до копий <use>. */
+.reveal #m-graphs .mgraph-figure { margin: 12px 0 0; width: 100%; }
+.reveal #m-graphs svg.mgraph { display: block; width: 100%; height: auto; overflow: visible; }
+.reveal #m-graphs .mgraph-title { font-size: 30px; font-weight: 700; fill: var(--course-observed); text-anchor: middle; }
+.reveal #m-graphs .definition-source { margin-top: 18px; font-size: 22px; line-height: 1.4; color: #536574; text-align: center; }
+.reveal #m-graphs .definition-source p { margin: 0; }
 
 /* Слайд о названиях: без видимого заголовка, цитата и скриншот Википедии. */
 .reveal .slides section#naming {
@@ -779,6 +791,10 @@ html.print-pdf .reveal .widget-print .cell-output-display { text-align: center; 
 .reveal #mar-factorization .ml-final-line { margin-top: 0; padding-top: 1.1em; }
 .reveal :is(#ml-bvn-canonical, #ml-bvn-regression, #ml-bvn-regression2) :is(p, ul) { font-size: 27px; }
 .reveal :is(#ml-bvn-canonical, #ml-bvn-regression, #ml-bvn-regression2) .MathJax_Display { margin: .45em 0 !important; }
+/* Слайд 45: нижняя формула заходила на колонтитул – уже вертикальные промежутки (D102). */
+.reveal #ml-bvn-regression2 .MathJax_Display { margin: .25em 0 !important; }
+.reveal #ml-bvn-regression2 ul { margin-top: .2em; margin-bottom: 0; }
+.reveal #ml-bvn-regression2 ul li { margin-top: 0; margin-bottom: 0; line-height: 1.3; }
 
 /* Ссылки на формулы «необходимого минимума» (D69): серым у правого края строки формулы. */
 .reveal .with-ref { position: relative; }
