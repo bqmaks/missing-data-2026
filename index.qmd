@@ -671,6 +671,69 @@ MAR при неразделимых θ и ψ формально не игнор�
 механизм нужно моделировать вместе с данными.
 :::
 
+## Missingness graphs (m-graphs) {#m-graphs}
+
+```{=html}
+<figure class="mgraph-figure">
+  <svg class="mgraph" viewBox="0 0 1440 530" role="img" aria-label="Три m-графа: MCAR – в индикатор пропуска M не входит ни одна стрелка; MAR – стрелка X → M; MNAR – стрелки X → M и Y → M. Во всех графах X → Y, Y → Y* и M → Y*.">
+    <defs>
+      <marker id="mgraph-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+      </marker>
+      <!-- Оформление – атрибутами: CSS-селекторы не доходят до копий внутри <use>. -->
+      <g id="mgraph-common">
+        <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="112" y1="110" x2="326" y2="110"/>
+        <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="352.9" y1="148.4" x2="307.1" y2="251.6"/>
+        <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="352.9" y1="431.6" x2="307.1" y2="328.4"/>
+      </g>
+      <g id="mgraph-nodes" font-family="Times New Roman, Liberation Serif, serif" font-style="italic" font-size="36" text-anchor="middle" dominant-baseline="central">
+        <circle fill="#006CC2" stroke="#006CC2" stroke-width="3" cx="70" cy="110" r="36"/>
+        <text fill="#fff" x="70" y="110">X</text>
+        <circle fill="#fff" stroke="#1a1a1a" stroke-width="3" cx="370" cy="110" r="36"/>
+        <text fill="#1a1a1a" x="370" y="110">Y</text>
+        <circle fill="#006CC2" stroke="#006CC2" stroke-width="3" cx="290" cy="290" r="36"/>
+        <text fill="#fff" x="286" y="292">Y<tspan font-size="26" font-style="normal" dx="3" dy="-12">*</tspan></text>
+        <circle fill="#006CC2" stroke="#006CC2" stroke-width="3" cx="370" cy="470" r="36"/>
+        <text fill="#fff" x="370" y="470">M</text>
+      </g>
+    </defs>
+    <g>
+      <text class="mgraph-title" x="220" y="34">MCAR</text>
+      <use href="#mgraph-common"/>
+      <use href="#mgraph-nodes"/>
+    </g>
+    <g transform="translate(500 0)">
+      <text class="mgraph-title" x="220" y="34">MAR</text>
+      <use href="#mgraph-common"/>
+      <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="96.9" y1="142.3" x2="343.1" y2="437.7"/>
+      <use href="#mgraph-nodes"/>
+    </g>
+    <g transform="translate(1000 0)">
+      <text class="mgraph-title" x="220" y="34">MNAR</text>
+      <use href="#mgraph-common"/>
+      <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="96.9" y1="142.3" x2="343.1" y2="437.7"/>
+      <line stroke="#555" stroke-width="2.5" marker-end="url(#mgraph-arrow)" x1="370" y1="152" x2="370" y2="428"/>
+      <use href="#mgraph-nodes"/>
+    </g>
+  </svg>
+</figure>
+```
+
+::: {.definition-source}
+Mohan, K., & Pearl, J. (2021). Graphical models for processing missing data.
+*Journal of the American Statistical Association*, 116(534), 1023–1037.
+:::
+
+::: {.notes}
+- Механизмы пропусков можно изобразить направленными ациклическими графами (DAG). Такой граф для неполных данных Мохан и Перл называют m-graph (missingness graph). Слайд взят из прежней редакции лекции («Модель Pearl, Mohan (2020)»); год исправлен по журнальной публикации (2021, препринт arXiv:1801.03583 – 2018).
+- Узлы: X – переменная без пропусков (в нашем примере ИМТ); Y – переменная с пропусками (САД); M – индикатор пропуска Y (M = 1 – пропуск, как на слайде нотации); Y* – то, что мы видим в таблице: Y* = Y при M = 0 и Y* = NA при M = 1. Синяя заливка – переменные наблюдаются полностью; Y без заливки – наблюдается частично.
+- Стрелки Y → Y* и M → Y* одинаковы во всех трех графах: они описывают, как из полных данных и индикатора получается наблюдаемая таблица. Механизм задают стрелки, входящие в M.
+- MCAR: в M не входит ни одна стрелка, M ⊥ (X, Y).
+- MAR: стрелка X → M; при фиксированном X индикатор M не зависит от Y: M ⊥ Y | X. Когда пропуски только в одной переменной Y, это и есть MAR: вероятность пропуска зависит только от наблюдаемого X.
+- MNAR: стрелка Y → M; зависимость M от Y сохраняется и при фиксированном X.
+- По графам видно, что MCAR – частный случай MAR: если убрать стрелку X → M, MAR-граф превращается в MCAR-граф.
+:::
+
 ## О названиях {#naming .naming-slide}
 
 ::: {.naming-wiki}

@@ -41,6 +41,16 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory _site
 Печатный вариант: `http://127.0.0.1:8765/index.html?print-pdf` → печать браузера
 в PDF, альбомная ориентация, без колонтитулов браузера. Оба виджета заменяются
 статичными иллюстрациями. Для передачи нужен весь `_site/`, а не один `index.html`.
+
+PDF без ручной печати (D102) – headless Chromium и скрипт без зависимостей (Node 24),
+сервер и браузер – в отдельных терминалах:
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1 --directory _site
+chromium-browser --headless=new --remote-debugging-port=9223 \
+  --user-data-dir=$HOME/snap/chromium/common/md-pdf-profile about:blank
+node scripts/print_pdf.mjs 9223 "http://127.0.0.1:8765/index.html?print-pdf" _site/missing-data-2026.pdf
+```
 Если старая вкладка сохраняет ошибку после пересборки, обновите её с `Ctrl+F5`.
 
 HTML с ресурсами находится в `_site/`. Если стандартный кэш Quarto недоступен:
@@ -97,9 +107,11 @@ Seed выборки — 20261124, без подбора. Коэффициент�
 
 ## Публикация
 
-Презентация опубликована 2026-11-28: <https://bqmaks.github.io/missing-data-2026/>
-(сборка из commit `1f6599d`). GitHub Pages отдаёт ветку `gh-pages`: в неё целиком
-выкладывается чистая сборка `_site/` с файлом `.nojekyll`. Workflow автопубликации нет;
+Презентация опубликована 2026-11-28 и обновлена 2026-12-05:
+<https://bqmaks.github.io/missing-data-2026/>, PDF –
+<https://bqmaks.github.io/missing-data-2026/missing-data-2026.pdf>.
+GitHub Pages отдаёт ветку `gh-pages`: в неё целиком выкладывается чистая сборка `_site/`
+с файлом `.nojekyll` и PDF. Workflow автопубликации нет;
 новые push и публикации выполняются по отдельному поручению (D05, D100).
 
 Договорённости и состояние: [wiki](wiki/Home.md), [AGENTS.md](AGENTS.md).
