@@ -51,6 +51,15 @@ chromium-browser --headless=new --remote-debugging-port=9223 \
   --user-data-dir=$HOME/snap/chromium/common/md-pdf-profile about:blank
 node scripts/print_pdf.mjs 9223 "http://127.0.0.1:8765/index.html?print-pdf" _site/missing-data-2026.pdf
 ```
+
+С теми же сервером и браузером проверка верстки при 1600 × 900 – снимки всех экранов
+и список выходов за колонтитул и правый край, ошибок MathJax; `--print` – то же для
+страниц `?print-pdf` без создания PDF:
+
+```bash
+node scripts/check_slides.mjs 9223 http://127.0.0.1:8765/index.html /tmp/slides-check
+node scripts/check_slides.mjs 9223 http://127.0.0.1:8765/index.html /tmp/slides-check --print
+```
 Если старая вкладка сохраняет ошибку после пересборки, обновите её с `Ctrl+F5`.
 
 HTML с ресурсами находится в `_site/`. Если стандартный кэш Quarto недоступен:
