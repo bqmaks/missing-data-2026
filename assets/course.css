@@ -582,7 +582,7 @@ html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
 /* D102: m-graphs (Mohan, Pearl 2021) – три DAG механизмов. Наблюдаемые полностью узлы
    X и M залиты синим #006CC2, Y – красным #B61A51 (цвет пропусков, D104); Y* – квадрат без заливки
    с синей рамкой и синей буквой (D104); подписи MCAR, MAR, MNAR черные (D104).
-   Узлы и стрелки оформлены атрибутами SVG в index.qmd: селекторы не доходят до копий <use>. */
+   Узлы и стрелки оформлены атрибутами SVG в index.qmd: селекторы не доходят до элементов внутри <use>. */
 .reveal #m-graphs .mgraph-figure { margin: 12px 0 0; width: 100%; }
 .reveal #m-graphs svg.mgraph { display: block; width: 100%; height: auto; overflow: visible; }
 .reveal #m-graphs .mgraph-title { font-size: 30px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
@@ -703,6 +703,8 @@ html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
 .reveal .uncertainty-table tbody th.estimate-observed { color: var(--course-observed); }
 .reveal .uncertainty-table tbody th.estimate-imputed { color: var(--course-missing); }
 .reveal .uncertainty-table td.estimate-imputed { color: var(--course-missing); }
+/* Смещенная пара «метод – параметр» по Monte Carlo (|смещение| > 10 MCSE): текст бледнее на 50%, без заливки (D109). */
+.reveal .uncertainty-table td.biased-dim { color: rgba(26, 26, 26, .5); }
 
 /* Available case: lm и lavaan::sem на полных данных, коэффициенты строкой (D52). */
 .reveal #available-cases div.sourceCode { margin: .5em 0 .2em; }
@@ -766,6 +768,7 @@ html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
   font-size: 40px; line-height: 1.35; font-style: normal; color: #1a1a1a;
 }
 .reveal #rubin-quote .rubin-quote blockquote p { margin: 0; }
+/* Перевод под цитатой – как на слайде «Определение» (D25, D111). */
 .reveal #rubin-quote .definition-source { margin-top: 22px; font-size: 24px; line-height: 1.4; color: #536574; }
 .reveal #rubin-quote .definition-source p { margin: 0; }
 
@@ -783,11 +786,6 @@ html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
 .reveal #ignorability .MathJax_Display { margin: .2em 0 .1em !important; }
 
 /* Ограничения ММП и EM, пошаговые пункты (D64). */
-.reveal #ml-limitations > ul { font-size: 29px; }
-.reveal #ml-limitations li { margin-bottom: .25em; }
-.reveal #ml-limitations li.fragment { color: #a8a8a8; transition: opacity .2s ease, color .2s ease; }
-.reveal #ml-limitations li.fragment.visible:not(.current-fragment) { color: #555; }
-.reveal #ml-limitations li.fragment.current-fragment { color: #1a1a1a; }
 .reveal #mar-factorization .MathJax_Display { margin: .25em 0 !important; }
 .reveal #mar-factorization .ml-final-line { margin-top: 0; padding-top: 1.1em; }
 .reveal :is(#ml-bvn-canonical, #ml-bvn-regression, #ml-bvn-regression2) :is(p, ul) { font-size: 27px; }
@@ -808,21 +806,54 @@ html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
 .reveal .fno { color: #8A94A0; }
 
 /* Блок множественной импутации (D105). */
-.reveal :is(#si-to-mi, #mice-algorithm, #mice-algorithm-2, #mice-and-ml) .estimates { font-size: 22px; margin: .3em 0; }
-.reveal :is(#si-to-mi, #mice-algorithm, #mice-algorithm-2, #mice-and-ml) .estimates :is(th, td) { text-align: left; vertical-align: middle; padding: .4em .5em; }
+.reveal :is(#si-to-mi, #mice-algorithm, #mice-and-ml) .estimates { font-size: 22px; margin: .3em 0; }
+.reveal :is(#si-to-mi, #mice-algorithm, #mice-and-ml) .estimates :is(th, td) { text-align: left; vertical-align: middle; padding: .4em .5em; }
 .reveal :is(#si-to-mi, #mice-and-ml) .estimates tbody th { white-space: nowrap; }
-.reveal #si-to-mi .estimates td:last-child { width: 19%; }
-.reveal #si-to-mi .si-note { display: block; font-size: 22px; color: #536574; margin: .1em 0 .3em; }
+.reveal #si-to-mi .estimates td:last-child { width: 19%; white-space: normal; } /* D125: без выхода за поле */
+.reveal #si-to-mi .si-note { display: block; font-size: 22px; color: #536574; margin: 0 0 .4em; } /* D125: над таблицей */
 .reveal #si-to-mi > p { font-size: 27px; }
-.reveal #mice-algorithm .mice-steps th[scope="row"], .reveal #mice-algorithm-2 .mice-steps th[scope="row"] { width: 1.6em; text-align: center; }
-.reveal #mice-algorithm .mice-steps td:last-child, .reveal #mice-algorithm-2 .mice-steps td:last-child { width: 36%; color: #536574; }
+.reveal #mice-algorithm .mice-steps { table-layout: fixed; }
+/* pandoc добавляет colgroup с тремя столбцами по 33%, а при rowspan – не добавляет: ширины
+   задаем и для col, и для ячеек шапки (при table-layout: fixed решает первая строка). */
+.reveal #mice-algorithm .mice-steps thead th:first-child { width: 2.6em; }
+.reveal #mice-algorithm .mice-steps thead th:last-child { width: 33%; }
+.reveal #mice-algorithm .mice-steps col:first-child { width: 2.6em !important; }
+.reveal #mice-algorithm .mice-steps col:nth-child(2) { width: auto !important; }
+.reveal #mice-algorithm .mice-steps col:last-child { width: 33% !important; }
+.reveal #mice-algorithm .mice-steps th[scope="row"] { text-align: center; }
+.reveal #mice-algorithm .mice-steps td:last-child:not(.pc) { color: #536574; }
+/* D130: второй столбец экрана 64 – псевдокод; отступ – уровень вложенности цикла. */
+.reveal #mice-algorithm .mice-steps td.pc { padding-left: .5em; }
+.reveal #mice-algorithm .mice-steps td.pc-1 { padding-left: 2em; }
+.reveal #mice-algorithm .mice-steps td.pc-2 { padding-left: 3.5em; }
+.reveal #mice-algorithm .mice-steps td.pc-3 { padding-left: 5em; }
+/* D132: внешний цикл по ℓ – строк стало 9, строки плотнее. */
+.reveal #mice-algorithm .mice-steps :is(th, td) { padding-top: .28em; padding-bottom: .28em; }
+.reveal #mice-algorithm .mice-steps td.pc :is(b, strong) { font-weight: 700; color: #A21CAF; } /* D133: «для» – magenta */
+.reveal #mice-algorithm .mice-steps tbody tr { background: none; } /* D133: без чередующейся заливки */
+.reveal #mice-algorithm .mice-steps td[rowspan] { border-bottom: none; } /* общая цель шагов 7–8 */
 .reveal #mice-and-ml .estimates { font-size: 21px; }
 .reveal #mice-and-ml .estimates td:last-child { color: #536574; }
-.reveal :is(#mice-algorithm, #mice-algorithm-2, #mi-approaches, #two-models, #mice-and-ml, #mi-and-ml, #general-likelihood, #ml-limitations, #aux-variable, #general-mi, #general-mi-coverage) :is(p, li) { font-size: 27px; }
-.reveal #mice-algorithm-2 div.sourceCode :is(pre, code) { font-size: 22px; }
-.reveal #mice-algorithm-2 .mice-caption { display: block; font-size: 26px; margin-top: .6em; }
+.reveal :is(#mice-algorithm, #mi-approaches, #two-models, #mice-and-ml, #mi-and-ml, #general-likelihood, #ml-limitations, #aux-variable, #general-mi, #general-mi-coverage) :is(p, li) { font-size: 27px; }
 .reveal #mi-bridge div.sourceCode :is(pre, code) { font-size: 22px; line-height: 1.4; }
-.reveal #mi-bridge > ol { font-size: 28px; margin-bottom: .2em; }
+/* D127: три шага без номеров; текст, этапы схемы и куски кода сначала полупрозрачные,
+   по пробелу шаг k (fragment-index k) становится непрозрачным и остается таким. */
+.reveal #mi-bridge .mi-steps { font-size: 28px; margin-bottom: .2em; }
+.reveal #mi-bridge .mi-steps p { margin: 0 0 .35em; }
+.reveal #mi-bridge .fragment { opacity: .35; visibility: visible; transition: opacity .25s ease; }
+.reveal #mi-bridge .fragment.visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .reveal #mi-bridge .fragment { transition: none; } }
+html.print-pdf .reveal #mi-bridge .fragment { opacity: 1 !important; }
+/* D126: схема шире, блок кода по ширине самой длинной строки (без переноса); D127 – по центру
+   по вертикали относительно схемы, три куска кода в одном сером блоке. */
+.reveal #mi-bridge .columns { display: flex; align-items: center; gap: 36px; }
+.reveal #mi-bridge .columns > .column.mi-schema { flex: 1 1 auto; width: auto; }
+.reveal #mi-bridge .columns > .column.mi-code { flex: none; width: max-content; padding: 6px 0;
+  background: #f0f0f0; border-radius: 4px; }
+.reveal #mi-bridge .columns > .column > * { margin-left: 0; margin-right: 0; }
+.reveal #mi-bridge .mi-code :is(div.cell, div.sourceCode, pre, code) { margin: 0; border: 0; background: transparent; }
+.reveal #mi-bridge .mi-code div.sourceCode pre { white-space: pre; }
+.reveal #mi-bridge .mi-code pre code { padding: 0 9px; }
 .reveal svg.mi-pipeline { display: block; width: 100%; height: auto; overflow: visible; }
 .reveal svg.mi-pipeline .mi-step { font-size: 26px; font-weight: 700; fill: #1a1a1a; }
 .reveal svg.mi-pipeline .mi-math { font-size: 30px; font-style: italic; fill: #1a1a1a; font-family: 'Times New Roman', 'Liberation Serif', serif; }
@@ -852,18 +883,45 @@ html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
 .reveal #mi-simple .uncertainty-table { margin-top: 0; }
 .reveal #general-dgp { font-size: 26px; }
 .reveal #general-dgp li { font-size: 24px; }
+/* D123: блок Missingness mechanism прижат к низу левой колонки – нижний край на уровне
+   нижнего края рисунка паттерна справа. */
+/* D124: весь контент по центру слайда – по вертикали (как #complete-cases .vcenter) и по
+   горизонтали (колонки фиксированной ширины; у SVG паттерна обрезано пустое поле справа). */
+.reveal :is(#general-dgp, #general-scatter, #si-to-mi, #mi-simple) .vcenter { height: 690px; display: flex; flex-direction: column; justify-content: center; }
+.reveal #si-to-mi .vcenter { height: 570px; } /* D125: «немного выше» – центр на 60 px выше */
+/* D129, D131: две таблицы экрана 61 друг под другом, по центру. */
+.reveal #mi-simple .vcenter table { width: auto; margin: 0 auto; }
+.reveal #mi-simple .vcenter .theta-table { font-size: 20px; }
+.reveal #mi-simple .vcenter .theta-table :is(th, td) { padding: .18em .5em; }
+.reveal #mi-simple .vcenter .uncertainty-table { font-size: 20px; margin-top: 28px; }
+.reveal #mi-simple .vcenter .uncertainty-table :is(th, td) { padding: .18em .5em; }
+.reveal #general-dgp .columns { display: flex; align-items: stretch; justify-content: center; gap: 72px; }
+.reveal #general-dgp .columns > .column:first-child { display: flex; flex-direction: column; flex: none; width: 810px; }
+.reveal #general-dgp .columns > .column:last-child { flex: none; width: 455px; display: flex; flex-direction: column; justify-content: flex-end; }
+.reveal #general-dgp .columns > .column:last-child > * { margin-left: 0; }
+.reveal #general-dgp .mm-block { margin-top: auto; padding-bottom: 5px; } /* от низа строки до низа полос паттерна */
+.reveal #general-dgp .mm-block > p:last-child { margin-bottom: 0; }
 .reveal .general-pattern .pattern-count { font-family: inherit; font-size: 26px; fill: #1a1a1a; }
 .reveal #aux-variable svg.mgraph { display: block; width: 100%; height: auto; overflow: visible; }
 .reveal #aux-variable .mgraph-figure { margin: 6px 0 0; width: 100%; }
 .reveal #aux-variable .mgraph-title { font-size: 28px; font-weight: 700; fill: #1a1a1a; text-anchor: middle; }
 .reveal #mi-and-ml .columns p { font-size: 26px; }
 /* Пошаговые пункты: текущий черный, предыдущие #555 (как на слайде 23). */
-.reveal :is(#general-likelihood, #ml-limitations) li.fragment { color: #a8a8a8; transition: opacity .2s ease, color .2s ease; }
-.reveal :is(#general-likelihood, #ml-limitations) li.fragment.visible:not(.current-fragment) { color: #555; }
-.reveal :is(#general-likelihood, #ml-limitations) li.fragment.current-fragment { color: #1a1a1a; }
+.reveal #general-likelihood li.fragment { color: #a8a8a8; transition: opacity .2s ease, color .2s ease; }
+.reveal #general-likelihood li.fragment.visible:not(.current-fragment) { color: #555; }
+.reveal #general-likelihood li.fragment.current-fragment { color: #1a1a1a; }
 @media (prefers-reduced-motion: reduce) {
-  .reveal :is(#general-likelihood, #ml-limitations) li.fragment { transition: none; }
+  .reveal #general-likelihood li.fragment { transition: none; }
 }
+/* D120, D128, D129: пункты ml-limitations, mi-approaches и two-models видны сразу серыми #A8A8A8, по пробелу
+   по одному становятся черными #1A1A1A и остаются черными (как строка с f на экране 15, D81). */
+.reveal :is(#ml-limitations, #mi-approaches, #two-models) li.fragment { opacity: 1; visibility: visible; color: #A8A8A8; transition: color .25s ease; }
+.reveal :is(#ml-limitations, #mi-approaches, #two-models) li.fragment.visible { color: #1A1A1A; }
+@media (prefers-reduced-motion: reduce) { .reveal :is(#ml-limitations, #mi-approaches, #two-models) li.fragment { transition: none; } }
+.reveal :is(#ml-limitations, #mi-approaches, #two-models) ul { margin-top: .2em; margin-bottom: .2em; }
+.reveal :is(#ml-limitations, #mi-approaches, #two-models) li { margin: .15em 0; }
+/* D129: цветные Y_mis, Y_obs в формуле еще не открытого пункта тоже серые. */
+.reveal :is(#mi-approaches, #two-models) li.fragment:not(.visible) :is(.MathJax, .mjx-chtml) span { color: inherit !important; }
 /* Правки верстки после проверки при 1600 × 900 (D105). */
 .reveal #rubin-rules-scalar .rr-row { grid-template-columns: 430px minmax(0, 1fr) 56px; column-gap: 16px; }
 .reveal #rubin-rules-scalar .rr-row .MathJax_Display { margin: .1em 0 !important; }
@@ -873,14 +931,15 @@ html.print-pdf .reveal .slides li.fragment { color: #1a1a1a !important; }
 .reveal .rubin-copies :is(th, td) { padding: .15em .55em; text-align: right; }
 .reveal .rubin-copies tbody th { text-align: left; }
 .reveal #mi-simple .theta-table, .reveal #general-mi .theta-table { font-size: 22px; }
-.reveal #mi-simple-coverage .uncertainty-table { margin-top: .4em; }
-.reveal #general-estimates .theta-table { font-size: 18px; }
-.reveal #general-estimates .theta-table :is(th, td) { padding: .3em .25em; }
+/* D119, D122: рисунок и таблица по центру слайда по горизонтали и вертикали (колонки шаблона –
+   inline-block, поэтому нужен display: flex). */
+.reveal :is(#general-estimates, #ml-method) .columns { display: flex; justify-content: center; align-items: center; gap: 48px; min-height: 690px; }
+.reveal :is(#general-estimates, #ml-method) .theta-table { width: auto; margin: 0 auto; }
 .reveal #general-likelihood .MathJax_Display { margin: .15em 0 !important; }
 .reveal #general-likelihood li { font-size: 25px; margin: .1em 0; }
 .reveal #general-likelihood ul { margin-top: .2em; margin-bottom: .2em; }
 .reveal #ml-limitations li { font-size: 25px; }
-.reveal :is(#mice-algorithm, #mice-algorithm-2, #mice-and-ml) .estimates :is(th, td) { white-space: normal; }
+.reveal :is(#mice-algorithm, #mice-and-ml) .estimates :is(th, td) { white-space: normal; }
 .reveal #mice-and-ml .estimates tbody th { white-space: normal; width: 27%; }
 .reveal #mice-and-ml .estimates td:nth-child(2) { width: 38%; }
 .reveal #mi-and-ml .with-ref { display: flex; align-items: center; gap: .5em; }

@@ -3,7 +3,9 @@
 
 # Таблица покрытия и средней ширины 95% ДИ для выбранных методов и параметров (стиль
 # uncertainty_table(), без цвета – D66, «Покрытие (%)» – D93). methods: код → индекс θ̂.
-mi_uncertainty_table <- function(iv, methods, pars = c('mean_SBP', 'slope_SBP'), scenario = unique(iv$scenario)) {
+# sim – сводка Monte Carlo со смещением: смещенные пары «метод – параметр» бледнее (D109).
+mi_uncertainty_table <- function(iv, methods, pars = c('mean_SBP', 'slope_SBP'), scenario = unique(iv$scenario),
+                                 sim = NULL) {
   labels <- c(mean_SBP = '\\mu_{\\text{САД}}', correlation = '\\rho_{XY}',
               slope_SBP = '\\beta_{\\text{САД}\\mid\\text{ИМТ}}', slope_BMI = '\\beta_{\\text{ИМТ}\\mid\\text{САД}}')
   digits <- c(mean_SBP = 2, correlation = 3, slope_SBP = 3, slope_BMI = 4)
@@ -14,7 +16,8 @@ mi_uncertainty_table <- function(iv, methods, pars = c('mean_SBP', 'slope_SBP'),
     cells <- vapply(pars, function(p) {
       r <- iv[iv$scenario == scenario & iv$method == m & iv$parameter == p, ]
       stopifnot(nrow(r) == 1)
-      paste0('<td>', fmt(100 * r$coverage, 1), '</td><td>', fmt(r$mean_width, digits[[p]]), '</td>')
+      td <- if (cell_biased(sim, m, scenario, p)) '<td class="biased-dim">' else '<td>'
+      paste0(td, fmt(100 * r$coverage, 1), '</td>', td, fmt(r$mean_width, digits[[p]]), '</td>')
     }, character(1))
     cat('<tr><th scope="row">', theta_tex(paste0('\\boldsymbol{\\hat\\theta}_{\\mathbf{', methods[[m]], '}}')),
         '</th>', paste(cells, collapse = ''), '</tr>', sep = '')
@@ -22,7 +25,7 @@ mi_uncertainty_table <- function(iv, methods, pars = c('mean_SBP', 'slope_SBP'),
   cat('</tbody></table>\n```\n')
 }
 
-# Оценки μ_САД по копиям части A: θ̂_ℓ, U_ℓ и 95% ДИ каждой копии (t, n − 1).
+# Оценки μ_САД по импутированным наборам Ḋ_ℓ части A: θ̂_ℓ, U_ℓ и 95% ДИ по каждому Ḋ_ℓ (t, n − 1).
 copy_stats <- function(mi) {
   z <- mi$simple_imp$imputations
   q <- vapply(z, function(d) mean(d$SBP), 0)
@@ -31,11 +34,11 @@ copy_stats <- function(mi) {
   data.frame(l = seq_along(q), q = q, u = u, lo = q - h, hi = q + h)
 }
 
-# Первые k копий и итог правил Рубина (экран «Rubin's rules», μ_САД, m = 20).
-# Горизонтальная таблица: копии по столбцам, строки ℓ, θ̂_ℓ, U_ℓ – чтобы поместиться под формулами.
+# Первые k наборов Ḋ_ℓ и итог правил Рубина (экран «Rubin's rules», μ_САД, m = 20).
+# Горизонтальная таблица: Ḋ_ℓ по столбцам, строки ℓ, θ̂_ℓ, U_ℓ – чтобы поместиться под формулами.
 rubin_copies_table <- function(mi, k = 5) {
   cs <- copy_stats(mi); p <- mi$simple$pooled$mean_SBP; m <- nrow(cs)
-  # x – значения для копий 1, …, k и m: между ними столбец «…».
+  # x – значения для Ḋ_ℓ, ℓ = 1, …, k и m: между ними столбец «…».
   row <- function(head, x) paste0('<tr><th scope="row">', head, '</th>',
                                   paste0('<td>', x[-length(x)], '</td>', collapse = ''),
                                   '<td>…</td><td>', x[length(x)], '</td></tr>')
@@ -48,7 +51,7 @@ rubin_copies_table <- function(mi, k = 5) {
   invisible(p)
 }
 
-# Рисунок: 20 оценок μ_САД с 95% ДИ по копиям (красные – по заполненным данным, D39)
+# Рисунок: 20 оценок μ_САД с 95% ДИ по Ḋ_ℓ (красные – по импутированным данным, D39)
 # и объединенная оценка с интервалом по T (толстая красная); тонкая черная – истина.
 plot_rubin_copies <- function(mi, ex) {
   old <- par(no.readonly = TRUE); on.exit(par(old))
@@ -118,8 +121,37 @@ plot_general_example <- function(mi, ex) {
   legend('topleft', c('нет САД', 'нет ИМТ', 'нет обоих'), pch = shapes, col = red, bty = 'n', cex = .95)
 }
 
+# Три пары переменных примера с общим паттерном (П14, D113): ИМТ–САД, Возраст–ИМТ,
+# Возраст–САД, возраст по оси X. Только точки и rug, без линий. Как scatter() на слайдах
+# механизмов: синие точки – строки, где наблюдаются обе переменные пары; красные крестики –
+# скрытые значения строк с пропуском хотя бы одной из двух. Rug: синие – наблюдаемые
+# значения, красные – пропуски на месте скрытых значений (D44, D67); возраст наблюдается всегда.
+plot_general_pairs <- function(mi) {
+  old <- par(no.readonly = TRUE); on.exit(par(old))
+  ge <- mi$general; d <- ge$complete
+  blue <- course_colors[['observed']]; red <- course_colors[['missing']]
+  miss <- list(BMI = ge$masks$BMI, SBP = ge$masks$SBP, AGE = rep(FALSE, nrow(d)))
+  lab <- c(BMI = 'ИМТ (кг/м²)', SBP = 'САД (мм рт. ст.)', AGE = 'Возраст (лет)')
+  pad <- c(BMI = .4, SBP = 3, AGE = 1)
+  lim <- function(v) range(d[[v]]) + c(-1, 1) * pad[[v]]
+  par(mfrow = c(1, 3), mar = c(4.2, 4.7, .6, .7), mgp = c(2.8, .8, 0), family = 'sans', cex = 1, pty = 's')
+  for (p in list(c('BMI', 'SBP'), c('AGE', 'BMI'), c('AGE', 'SBP'))) {
+    x <- d[[p[1]]]; y <- d[[p[2]]]; hid <- miss[[p[1]]] | miss[[p[2]]]
+    plot(x, y, type = 'n', xlab = lab[[p[1]]], ylab = lab[[p[2]]], xlim = lim(p[1]), ylim = lim(p[2]),
+         bty = 'l', las = 1)
+    grid(col = '#eeeeee')
+    points(x[hid], y[hid], pch = 4, cex = .6, col = red)
+    points(x[!hid], y[!hid], pch = 16, cex = .65, col = adjustcolor(blue, .5))
+    for (k in 1:2) {
+      v <- p[k]; m <- miss[[v]]
+      rug(d[[v]][!m], side = k, ticksize = .025, lwd = .6, col = adjustcolor(blue, .35))
+      if (any(m)) rug(d[[v]][m], side = k, ticksize = .025, lwd = .6, col = adjustcolor(red, .55))
+    }
+  }
+}
+
 # Итерации MICE на примере с общим паттерном (keep_trace): верхний ряд – первая цепочка
-# после шага 0 и итераций 1, 2, maxit; нижний ряд – трассы пяти цепочек.
+# после шага 0 и итераций 1, 2, maxit; нижний ряд – трассы всех m цепочек (тонкие линии, D131).
 plot_mice_iterations <- function(mi, show = c(0, 1, 2, 10)) {
   old <- par(no.readonly = TRUE); on.exit(par(old))
   tr <- mi$trace; ge <- mi$general; miss <- tr$miss
@@ -145,16 +177,16 @@ plot_mice_iterations <- function(mi, show = c(0, 1, 2, 10)) {
   panel <- function(col, ylab, truth) {
     yr <- range(tr$trace[[col]], truth)
     plot(NA, xlim = range(tr$trace$iteration), ylim = yr, xlab = 'Итерация', ylab = ylab, bty = 'l')
-    for (i in seq_along(chains)) lines(chains[[i]]$iteration, chains[[i]][[col]], col = reds[i], lwd = 2.2)
+    for (i in seq_along(chains)) lines(chains[[i]]$iteration, chains[[i]][[col]], col = reds[i], lwd = .9)
   }
   par(mar = c(3.9, 5.2, .8, .8))
-  panel('mean_SBP', 'Среднее заполненных\nзначений САД', NULL)
+  panel('mean_SBP', 'Среднее импутированных\nзначений САД', NULL)
   par(mar = c(3.9, 5.2, .8, .8))
   panel('cor_imputed', 'Корреляция ИМТ–САД\nв строках с пропусками', NULL)
 }
 
-# Схема Impute – Analyze – Pool: неполная таблица → m заполненных → m оценок → одна оценка.
-mi_pipeline_svg <- function() {
+# Схема Impute – Analyze – Pool: неполная таблица → m импутированных наборов Ḋ_ℓ → m оценок → одна оценка.
+mi_pipeline_svg <- function(gaps = c(100, 90, 85), fragments = FALSE) {
   blue <- course_colors[['observed']]; red <- course_colors[['missing']]
   M <- rbind(c(0, 0), c(0, 1), c(1, 0), c(0, 0), c(0, 1), c(0, 0))
   grid <- function(x0, y0, filled, cw = 34, ch = 16, gap = 3) {
@@ -169,28 +201,40 @@ mi_pipeline_svg <- function() {
     paste(out, collapse = '\n')
   }
   arrow <- function(x1, y1, x2, y2) sprintf('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#555" stroke-width="2.5" marker-end="url(#mi-arrow)"/>', x1, y1, x2, y2)
+  # Левые края столбцов схемы; gaps – добавка к длине стрелок между столбцами (D126: схема шире).
+  x_imp <- 260 + gaps[1]; x_th <- 465 + sum(gaps[1:2]); x_pool <- 652 + sum(gaps)
+  width <- x_pool + 108
   rows_y <- c(20, 160, 330); labels <- c('1', '2', 'm')
-  body <- c(
+  # Концы стрелок к объединенной оценке разведены по вертикали, наконечники не перекрываются (D127).
+  pool_dy <- c(-20, 0, 20); pool_dx <- c(-6, -12, -6)
+  # Исходящие стрелки начинаются в 12 единицах от конца подписи θ̂_ℓ, U_ℓ (у «m» подпись шире).
+  out_dx <- c(85, 85, 95)
+  base <- c(
     '<defs><marker id="mi-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>',
     # Подписи по центру своих элементов; «Неполные данные» – над исходной таблицей в две строки.
     '<text class="mi-step" x="74" y="112" text-anchor="middle">Неполные</text>',
     '<text class="mi-step" x="74" y="144" text-anchor="middle">данные</text>',
-    grid(40, 160, FALSE),
-    '<text class="mi-step" x="295" y="-6" text-anchor="middle">Impute</text>',
-    '<text class="mi-step" x="515" y="-6" text-anchor="middle">Analyze</text>',
-    '<text class="mi-step" x="670" y="-6" text-anchor="middle">Pool</text>')
+    grid(40, 160, FALSE))
+  # Три этапа: Impute (наборы Ḋ_ℓ и стрелки к ним), Analyze (оценки), Pool (объединение).
+  impute <- sprintf('<text class="mi-step" x="%.1f" y="-6" text-anchor="middle">Impute</text>', x_imp + 35)
+  analyze <- sprintf('<text class="mi-step" x="%.1f" y="-6" text-anchor="middle">Analyze</text>', x_th + 50)
+  pool <- sprintf('<text class="mi-step" x="%.1f" y="-6" text-anchor="middle">Pool</text>', x_pool + 18)
   for (k in 1:3) {
     y0 <- rows_y[k]
-    body <- c(body, grid(260, y0, TRUE), arrow(125, 215, 250, y0 + 55), arrow(340, y0 + 55, 455, y0 + 55),
+    impute <- c(impute, arrow(125, 215, x_imp - 10, y0 + 55), grid(x_imp, y0, TRUE))
+    analyze <- c(analyze, arrow(x_imp + 80, y0 + 55, x_th - 10, y0 + 55),
               # Крышка – отдельный знак над θ (комбинируемый U+0302 шрифт сдвигает, D95).
-              sprintf('<text class="mi-math" x="465" y="%.1f">θ<tspan dy="8" font-size="22">%s</tspan><tspan dy="-8">, U</tspan><tspan dy="8" font-size="22">%s</tspan></text>',
-                      y0 + 64, labels[k], labels[k]),
-              sprintf('<text class="mi-math" x="467" y="%.1f">ˆ</text>', y0 + 50),
-              arrow(575, y0 + 55, 640, 215))
-    if (k == 2) body <- c(body, '<text class="mi-dots" x="292" y="318">⋮</text>')
+              sprintf('<text class="mi-math" x="%.1f" y="%.1f">θ<tspan dy="8" font-size="22">%s</tspan><tspan dy="-8">, U</tspan><tspan dy="8" font-size="22">%s</tspan></text>',
+                      x_th, y0 + 64, labels[k], labels[k]),
+              sprintf('<text class="mi-math" x="%.1f" y="%.1f">ˆ</text>', x_th + 2, y0 + 50))
+    pool <- c(pool, arrow(x_th + out_dx[k], y0 + 55, x_pool + pool_dx[k], 215 + pool_dy[k]))
   }
-  body <- c(body, '<text class="mi-math" x="652" y="224">θ, T</text>',
-            '<line x1="653" y1="198" x2="667" y2="198" stroke="#1a1a1a" stroke-width="2"/>')
-  cat('<svg class="mi-pipeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 760 480" role="img" aria-label="Схема множественной импутации: неполная таблица, m заполненных копий, m оценок, одна объединенная оценка">\n',
+  impute <- c(impute, sprintf('<text class="mi-dots" x="%.1f" y="318">⋮</text>', x_imp + 32))
+  pool <- c(pool, sprintf('<text class="mi-math" x="%.1f" y="224">θ, T</text>', x_pool),
+            sprintf('<line x1="%.1f" y1="198" x2="%.1f" y2="198" stroke="#1a1a1a" stroke-width="2"/>', x_pool + 1, x_pool + 15))
+  # fragments = TRUE: этапы – фрагменты Reveal с номерами 1–3, синхронно с текстом и кодом слайда (D127).
+  stage <- function(x, k) if (fragments) c(sprintf('<g class="fragment mi-stage" data-fragment-index="%d">', k), x, '</g>') else x
+  body <- c(base, stage(impute, 1), stage(analyze, 2), stage(pool, 3))
+  cat(sprintf('<svg class="mi-pipeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 %d 480" role="img" aria-label="Схема множественной импутации: неполная таблица, m импутированных наборов данных, m оценок, одна объединенная оценка">\n', width),
       paste(body, collapse = '\n'), '\n</svg>\n', sep = '')
 }

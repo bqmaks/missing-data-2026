@@ -61,10 +61,12 @@ cc_column <- function(ex, scenario, sim = NULL)
   theta_column(estimate(ex, scenario, 'CC'), 'CC', flags = bias_flags(sim, 'CC', scenario))
 # cd_color = FALSE (по умолчанию, D42): начиная со слайда MCAR оценки по полным данным
 # черные – это опорные значения; синим θ̂_CD только на слайде «Данные для примера».
-theta_table <- function(ex, extra = list(), rows = 1:7, cd_color = FALSE) {
+# cd = FALSE – без столбца θ̂_CD (экран general-estimates, D119).
+theta_table <- function(ex, extra = list(), rows = 1:7, cd_color = FALSE, cd = TRUE) {
   cols <- c(list(list(head = theta_tex('\\boldsymbol{\\theta}'), values = theta_cells(ex$truth),
-                      class = 'truth'),
-                 theta_column(estimate(ex), 'CD', if (cd_color) 'estimate-observed' else 'truth')), extra)
+                      class = 'truth')),
+            if (cd) list(theta_column(estimate(ex), 'CD', if (cd_color) 'estimate-observed' else 'truth')),
+            extra)
   # Сырой HTML-блок: иначе Pandoc разбирает текст таблицы как markdown и съедает \\(.
   cat('\n```{=html}\n<table class="estimates theta-table"><thead><tr><th>Параметры</th>',
       paste0('<th>', vapply(cols, `[[`, character(1), 'head'), '</th>', collapse = ''),
@@ -248,9 +250,19 @@ plot_binary_ipw <- function(ex, adv) {
   tri(ex$truth[['mean_SBP']], truth_color, truth_color, side = -1)
 }
 
+# Смещена ли оценка пары «метод – параметр» по Monte Carlo: |смещение| > threshold × MCSE (D40).
+cell_biased <- function(sim, method, scenario, parameter, threshold = 10) {
+  if (is.null(sim)) return(FALSE)
+  r <- sim[sim$method == method & sim$scenario == scenario & sim$parameter == parameter, ]
+  stopifnot(nrow(r) == 1)
+  abs(r$bias) > threshold * r$mcse_mean
+}
+
 # Покрытие и средняя ширина 95% ДИ (D54, D66) по data/simulation-intervals.csv:
 # строки – методы, столбцы – параметры × (покрытие (%), ширина); без цветового выделения (D93: «Покрытие (%)»).
-uncertainty_table <- function(iv, scenario) {
+# sim – сводка Monte Carlo со смещением (data/simulation-summary.csv): у смещенных пар
+# «метод – параметр» текст обеих ячеек бледнее на 50% (класс biased-dim, D109).
+uncertainty_table <- function(iv, scenario, sim = NULL) {
   methods <- c(Full = 'CD', CC = 'CC', mean = 'MI', regression = 'RI', stochastic = 'SRI', ML = 'ML')
   # Без цвета (D66): в таблицах ДИ методы и значения черные.
   cls <- c(Full = 'truth', CC = 'truth', mean = 'truth', regression = 'truth', stochastic = 'truth', ML = 'truth')
@@ -264,7 +276,8 @@ uncertainty_table <- function(iv, scenario) {
     cells <- vapply(names(pars), function(p) {
       r <- iv[iv$scenario == scenario & iv$method == m & iv$parameter == p, ]
       stopifnot(nrow(r) == 1)
-      paste0('<td class="', cls[[m]], '">', fmt(100 * r$coverage, 1), '</td><td class="', cls[[m]], '">',
+      k <- paste0(cls[[m]], if (cell_biased(sim, m, scenario, p)) ' biased-dim' else '')
+      paste0('<td class="', k, '">', fmt(100 * r$coverage, 1), '</td><td class="', k, '">',
              fmt(r$mean_width, digits[[p]]), '</td>')
     }, character(1))
     cat('<tr><th scope="row" class="', cls[[m]], '">',
