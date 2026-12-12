@@ -270,26 +270,6 @@
   </div>
   <img class="intro-cat" src="assets/missing-cat.jpg" alt="Кот сидит в окне рядом с объявлением MISSING с его фотографией" width="700" height="920">
 </div>
-<aside class="notes">
-<ul>
-<li><p>Анализ данных с пропущенными значениями – распространенная и технически сложная задача. Вокруг этой темы много мифов, а разнообразие рекомендаций может создавать впечатление, что подходы несогласованны и не имеют ясного теоретического обоснования.</p></li>
-<li><p>Разночтения начинаются уже с русскоязычной терминологии. Английское missing data переводят как «пропущенные данные», «пропущенные значения», «пропуски в данных» или «отсутствующие значения». В этом занятии будем говорить о пропущенных данных и пропущенных значениях.</p></li>
-<li><p>В таблицах пропуски обозначают по-разному: пустыми ячейками, NA, NULL, специальными числовыми кодами или текстом «нет данных». Как показывает пример на слайде, несколько способов обозначения могут одновременно встречаться в одном наборе данных.</p></li>
-<li><p>Однако различаются не только обозначения. За одинаково записанными пропусками могут стоять разные ситуации, имеющие разные последствия для анализа и статистического вывода. Поэтому важно понять, что именно означает отсутствие значения в конкретной задаче.</p></li>
-<li><p>Программное обеспечение часто обрабатывает пропуски автоматически. Корректность используемых методов зависит от допущений, которые могут быть весьма сильными. Эти условия легко остаются незамеченными, если полагаться на поведение программы по умолчанию.</p></li>
-<li><p>Метод, подходящий для одной ситуации, не обязательно оптимален для другой. В некоторых задачах необходимые для его применения допущения могут оказаться чрезмерно сильными. Поэтому при выборе способа работы с пропусками нужно обсуждать его предпосылки и оценивать, насколько они оправданны в конкретной ситуации.</p></li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="definition" class="slide level2 center">
 <h2>Определение</h2>
@@ -323,19 +303,6 @@
 <li class="fragment">Концентрация вещества ниже предела обнаружения метода (LOD).</li>
 <li class="fragment">В лонгитудинальном исследовании оценивают индекс Ki-67 и статус HER2 опухоли. На очередном визите опухоли нет.</li>
 </ul>
-<aside class="notes">
-<p>Смысл NA определяется целью анализа. Биомаркер в потерянной пробирке существует, но не измерен. В опросе отсутствие позиции и отказ раскрыть позицию – разные случаи. АД и качество жизни после смерти не определены; смерть – интеркуррентное событие, для которого заранее выбирают стратегию в определении эстиманда. При LOD известна верхняя граница концентрации, поэтому информация не отсутствует полностью. При полном патологическом ответе нет опухолевой ткани: маркеры опухоли не следует импутировать как обычные пропуски. «Не применимо» не тождественно численному нулю.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="inference" class="slide level2">
 <h2>Цель статистического вывода при наличии пропущенных значений</h2>
@@ -353,19 +320,6 @@
 <li class="fragment"><strong>Валидные оценки неопределенности:</strong> <span class="requirement-detail">Корректные стандартные ошибки, доверительные интервалы и тестовые процедуры с учетом неопределенности из-за пропусков.</span></li>
 </ul></li>
 </ul>
-<aside class="notes">
-<p>Прогноз условного среднего минимизирует среднеквадратичную ошибку прогноза ячейки, но детерминированная подстановка сокращает разброс и не учитывает неопределенность импутации. Потеря информации должна отражаться в неопределенности вывода. Покрытие 95% – свойство процедуры при повторении выборок, а не отдельного интервала. Сначала используем одну иллюстративную выборку. Позже отдельно оцениваем смещение и покрытие на 3000 репликациях; близость одной оценки к истине не доказывает несмещенность.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="notation" class="slide level2">
 <h2>Соглашение о нотации</h2>
@@ -399,27 +353,6 @@ Y=(\color{#006CC2}{Y_{\mathrm{obs}}},\color{#B61A51}{Y_{\mathrm{mis}}})
 \]</span></p>
 </div>
 </div>
-<aside class="notes">
-<ul>
-<li>Строки <span class="math inline">\(i\)</span> соответствуют наблюдениям, столбцы <span class="math inline">\(j\)</span> – переменным. Пол закодирован как 1 – мужчина, 0 – женщина.</li>
-<li><span class="math inline">\(Y\)</span> – полные данные. Синим показаны наблюдаемые значения, красным – пропущенные. Красные значения известны только в этой учебной иллюстрации.</li>
-<li>Средняя таблица показывает расположение наблюдаемых значений и пропусков. Это не прямоугольная матрица, состоящая только из наблюдаемых значений.</li>
-<li>Полные данные разбиваются на наблюдаемую часть <span class="math inline">\(Y_{\mathrm{obs}}\)</span> и пропущенную часть <span class="math inline">\(Y_{\mathrm{mis}}\)</span> с учетом матрицы индикаторов <span class="math inline">\(M\)</span>.</li>
-<li>В реальном анализе нам доступны <span class="math inline">\(Y_{\mathrm{obs}}\)</span> и <span class="math inline">\(M\)</span>. Значения <span class="math inline">\(Y_{\mathrm{mis}}\)</span> неизвестны.</li>
-<li>Значения матрицы <span class="math inline">\(M\)</span> сначала показаны серым, а при нажатии пробела становятся синими. Обычно предполагают, что M известна полностью: про каждую ячейку известно, пропущена ли она. Это допущение нарушается, если пропуск записан правдоподобным значением, например недокументированным 0 в САД на слайде 2; тогда неизвестна и сама M (Little и Rubin, 2019, с. 27; van Buuren, FIMD, разд. 2.2.3). Единица указывает на пропуск в <span class="math inline">\(Y\)</span>, но сама не является пропущенным значением.</li>
-<li>Здесь <span class="math inline">\(m^{(i)}_{j}=1\)</span> обозначает пропуск, а <span class="math inline">\(m^{(i)}_{j}=0\)</span> – наблюдаемое значение. Номер наблюдения <span class="math inline">\(i\)</span> везде пишем верхним индексом в скобках, номер переменной <span class="math inline">\(j\)</span> – нижним. В литературе часто используют обратное соглашение: матрицу <span class="math inline">\(R=1-M\)</span>, где 1 означает наблюдаемое значение, а 0 – пропуск.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="patterns" class="slide level2">
 <h2>Паттерны пропущенных значений (где находятся пропуски?)</h2>
@@ -449,25 +382,6 @@ Underidentified
 <text class="pattern-title" x="172" y="36" text-anchor="middle">Underidentified</text> <rect class="pattern-cell" data-row="1" data-col="1" data-missing="0" x="5.00" y="57.00" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="1" data-col="2" data-missing="0" x="89.50" y="57.00" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="1" data-col="3" data-missing="0" x="174.00" y="57.00" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="1" data-col="4" data-missing="1" x="258.50" y="57.00" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="2" data-col="1" data-missing="0" x="5.00" y="113.20" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="2" data-col="2" data-missing="0" x="89.50" y="113.20" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="2" data-col="3" data-missing="0" x="174.00" y="113.20" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="2" data-col="4" data-missing="1" x="258.50" y="113.20" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="3" data-col="1" data-missing="0" x="5.00" y="169.40" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="3" data-col="2" data-missing="0" x="89.50" y="169.40" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="3" data-col="3" data-missing="0" x="174.00" y="169.40" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="3" data-col="4" data-missing="1" x="258.50" y="169.40" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="4" data-col="1" data-missing="0" x="5.00" y="225.60" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="4" data-col="2" data-missing="0" x="89.50" y="225.60" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="4" data-col="3" data-missing="0" x="174.00" y="225.60" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="4" data-col="4" data-missing="1" x="258.50" y="225.60" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="5" data-col="1" data-missing="0" x="5.00" y="281.80" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="5" data-col="2" data-missing="0" x="89.50" y="281.80" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="5" data-col="3" data-missing="0" x="174.00" y="281.80" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="5" data-col="4" data-missing="0" x="258.50" y="281.80" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="6" data-col="1" data-missing="0" x="5.00" y="338.00" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="6" data-col="2" data-missing="0" x="89.50" y="338.00" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="6" data-col="3" data-missing="1" x="174.00" y="338.00" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="6" data-col="4" data-missing="0" x="258.50" y="338.00" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="7" data-col="1" data-missing="0" x="5.00" y="394.20" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="7" data-col="2" data-missing="0" x="89.50" y="394.20" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="7" data-col="3" data-missing="1" x="174.00" y="394.20" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="7" data-col="4" data-missing="0" x="258.50" y="394.20" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="8" data-col="1" data-missing="0" x="5.00" y="450.40" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="8" data-col="2" data-missing="0" x="89.50" y="450.40" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="8" data-col="3" data-missing="1" x="174.00" y="450.40" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="8" data-col="4" data-missing="0" x="258.50" y="450.40" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="9" data-col="1" data-missing="0" x="5.00" y="506.60" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="9" data-col="2" data-missing="0" x="89.50" y="506.60" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="9" data-col="3" data-missing="1" x="174.00" y="506.60" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="9" data-col="4" data-missing="0" x="258.50" y="506.60" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="10" data-col="1" data-missing="0" x="5.00" y="562.80" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="10" data-col="2" data-missing="0" x="89.50" y="562.80" width="80.50" height="52.20" fill="#006CC2"></rect> <rect class="pattern-cell" data-row="10" data-col="3" data-missing="1" x="174.00" y="562.80" width="80.50" height="52.20" fill="#B61A51"></rect> <rect class="pattern-cell" data-row="10" data-col="4" data-missing="0" x="258.50" y="562.80" width="80.50" height="52.20" fill="#006CC2"></rect>
 </svg>
 </div>
-<aside class="notes">
-<p>Синяя ячейка – наблюдаемое значение, красная – пропуск. Паттерн показывает, где находятся пропуски, но сам по себе не объясняет, почему они возникли.</p>
-<p>Слово «паттерн» используют в двух смыслах. В широком смысле это расположение пропусков во всей таблице – вся матрица индикаторов, как на рисунках этого слайда. В другом смысле это конкретная конфигурация наблюдаемых и пропущенных переменных у отдельного человека, то есть одна строка матрицы индикаторов. Один и тот же паттерн может встречаться у целой группы наблюдений. Например, у одной группы пропущены только Y1 и Y2, а у другой – только Y2 и Y3. Это два разных паттерна, хотя число пропусков в каждой строке одинаково. Поэтому важно уточнять, говорим ли мы о структуре всей таблицы или о конфигурации отдельного наблюдения.</p>
-<p>Univariate: пропуски только в одной переменной. Monotone: после подходящего упорядочивания столбцов пропуск означает пропуски во всех следующих столбцах; пример – выбывание из лонгитудинального исследования. General: общий паттерн, который нельзя привести к монотонному перестановкой столбцов.</p>
-<p>Underidentified: на схеме показано небольшое перекрытие – последние две переменные наблюдаются совместно только у одного участника. Здесь возникают ограничения оценивания ковариации: по одной полной паре обычная выборочная ковариация не определена. При малом числе полных пар ее оценка может быть крайне неточной; при оценивании всей ковариационной матрицы также важны условия ее невырожденности. Малое перекрытие само по себе не означает принципиальную неидентифицируемость.</p>
-<p>Специальный крайний случай имеет название File Matching: две переменные ни разу не наблюдаются совместно. Без дополнительных допущений их ковариацию невозможно однозначно определить по наблюдаемым данным в принципе. Это проблема идентифицируемости, а не только численная трудность или недостаток точности: разные значения ковариации могут соответствовать одним и тем же распределениям наблюдаемых данных. Общие переменные, как первые два столбца на схеме, могут быть наблюдаемы у всех участников; сами по себе они не определяют ковариацию двух переменных, которые никогда не наблюдаются совместно.</p>
-<p>Аналогия – полное внешнее объединение двух таблиц (<code>full join</code>) по идентификатору участника, когда наборы идентификаторов не пересекаются. Если в первой таблице измерена Y3, а во второй Y4, объединение сохраняет всех участников; значения переменной из другой таблицы заполняются NA. В результате нет ни одной строки, где Y3 и Y4 наблюдаются совместно. В R это соответствует <a href="https://dplyr.tidyverse.org/reference/mutate-joins.html"><code>dplyr::full_join(a, b, by = "id")</code></a> при отсутствии совпадающих значений id. Это аналогия структуры данных: само объединение таблиц не восстанавливает неизвестную связь между переменными.</p>
-<p>Оформление сетки основано на Figure 4.1, раздел 4.1 книги Stef van Buuren, Flexible Imputation of Missing Data: https://stefvanbuuren.name/fimd/missing-data-pattern.html. Схемы построены для этой лекции; четвертая панель показывает небольшое перекрытие, а File Matching обсуждается как крайний случай только в заметках. Об идентифицируемости при File Matching: D’Orazio, Di Zio, Scanu, <a href="https://www.istat.it/wp-content/uploads/2013/12/Old-and-new-approaches-in-statistical-matching.pdf">Old and new approaches in statistical matching</a>, раздел 1.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="patterns-widget" class="slide level2 widget-slide">
 <h2>Монотонный паттерн</h2>
@@ -492,25 +406,6 @@ General
 </svg>
 </div>
 </div>
-<aside class="notes">
-<p>В интерактиве два варианта: Monotone и General. В обоих вариантах строки сначала перемешаны, а столбцы идут в исходном порядке Y1, Y2, …, Y8. Номер Y обозначает переменную в исходной таблице, а не момент измерения.</p>
-<p>В обоих вариантах есть строки с 3–5 пропущенными переменными. Вся сетка показывает паттерн таблицы, а каждая ее строка – конкретную конфигурацию пропусков у одного наблюдения. Совпадающие конфигурации образуют группу наблюдений с одним паттерном; сортировка не меняет принадлежность к такой группе.</p>
-<p>Монотонный паттерн не обязательно соответствует порядку наблюдений в лонгитудинальном исследовании. В общем случае достаточно, чтобы существовал порядок переменных, при котором за пропуском следуют только пропуски. Этот порядок может отличаться от исходного порядка столбцов и от порядка визитов.</p>
-<p>Для некоторых методов требование к расположению пропусков состоит только в наличии монотонного паттерна после подходящего упорядочивания переменных. Например, это позволяет выполнять последовательную регрессионную импутацию; лонгитудинальная структура для нее не обязательна.</p>
-<p>Есть и методы для лонгитудинальных исследований, которые моделируют монотонное выбывание в хронологическом порядке визитов: после выбывания наблюдения не возобновляются. Перемежающиеся пропуски – пропущенный визит с последующим возвращением – такой процесс не описывает. В классических моделях выбывания их обычно обрабатывают отдельно, например кодируют как у завершивших исследование (Enders, 2022, с. 381, 390). Некоторые реализации, например взвешенные GEE в SAS, требуют строгой монотонности и перемежающихся пропусков не допускают. Перестановка столбцов сама по себе не делает такой метод применимым. Допущения о механизме пропусков рассматриваются отдельно: монотонность сама по себе ничего не говорит об информативности выбывания.</p>
-<p>Выбрать вариант, затем отсортировать строки и столбцы, чтобы увидеть структуру. У Monotone после сортировки в каждой строке за первым пропуском следуют только пропуски. У General перестановки не устраняют нарушения этого порядка. В интерфейсе только выбор типа паттерна и две кнопки сортировки. При переключении типа строки снова перемешаны, столбцы возвращаются к Y1–Y8. При сортировке название переменной перемещается вместе с ее столбцом. Цветные ячейки показывают наблюдаемость значений Y, а не численные значения индикаторов M из предыдущего слайда. Используется та же плотная сетка, что на статичном слайде по мотивам Figure 4.1 в книге ван Бюрена. В R: mice::md.pattern(df), naniar::vis_miss(df, sort_miss = TRUE).</p>
-<p>Примеры требований к паттерну: <a href="https://support.sas.com/documentation/cdl/en/statug/68162/HTML/default/statug_mi_details06.htm">последовательная импутация для монотонных данных</a> и <a href="https://support.sas.com/documentation/cdl/en/statug/67523/HTML/default/statug_gee_syntax05.htm">реализация взвешенных GEE для выбывания, без перемежающихся пропусков</a>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="prob-distributions" class="slide level2 compact">
 <h2>Необходимый минимум из теории вероятностей</h2>
@@ -561,34 +456,6 @@ General
 <p><span class="fno">(4)</span></p>
 </div>
 </div>
-<aside class="notes">
-<ul>
-<li>Обозначение f(·). На слайде «Missingness mechanisms» механизм записан как Pr(M | …) и как f(M | …), на слайдах правдоподобия – как f(M | …). Для индикаторов пропусков это одна и та же функция вероятности.</li>
-<li><ol type="1">
-<li>Маргинальное распределение. Наблюдаемое правдоподобие получается интегрированием по Y_mis; строки без САД вносят маргинальную плотность ИМТ – слайды Maximum likelihood estimation (наблюдаемое правдоподобие, вывод игнорируемости, двумерное нормальное с пропусками).</li>
-</ol></li>
-<li><ol start="2" type="1">
-<li>Цепное правило. Разложения f(Y, M) = f(Y) f(M | Y) (selection model) и f(Y | M) f(M) (pattern-mixture model); регрессионные параметризации f(x) f(y | x) и f(y) f(x | y) – слайды «Параметризации двумерного нормального распределения» и Maximum likelihood estimation.</li>
-</ol></li>
-<li><ol start="3" type="1">
-<li>Независимость. Правдоподобие выборки – произведение по наблюдениям (i.i.d.): примеры ММП для нормального распределения, пример неразделимости, двумерное нормальное с пропусками. Здесь 𝐲⁽ⁱ⁾ – i-я строка данных; номер наблюдения – верхний индекс в скобках. MCAR означает независимость M и Y.</li>
-</ol></li>
-<li><ol start="4" type="1">
-<li>Условная независимость. MAR – это M ⊥ Y_mis | Y_obs (слайд «Rubin’s Typology» с определениями, шаг MAR в выводе игнорируемости). Условие корректности анализа полных случаев M ⊥ Y | X – слайд Complete Case Analysis.</li>
-</ol></li>
-<li>Условное распределение и формула Байеса убраны с этого слайда 2026-11-26 как не используемые в выводах (D70).</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="prob-moments" class="slide level2 compact">
 <h2>Необходимый минимум из теории вероятностей</h2>
@@ -630,33 +497,6 @@ General
 <p><span class="fno">(8)</span></p>
 </div>
 </div>
-<aside class="notes">
-<ul>
-<li><ol start="5" type="1">
-<li>Условное матожидание. Регрессия – это условное среднее E(Y | X): слайды «Параметризации двумерного нормального распределения» и DGP. Q-функция EM – условное ожидание логарифма правдоподобия полных данных по Y_mis при данных Y_obs (слайды EM, следующее занятие).</li>
-</ol></li>
-<li><ol start="6" type="1">
-<li>Дисперсия. Равенство E(Y² | X) = Var(Y | X) + E(Y | X)² используется на E-шаге для второго момента (EM).</li>
-</ol></li>
-<li><ol start="7" type="1">
-<li>Закон повторных матожиданий. μ_САД = E[E(САД | ИМТ)] = β₀ + β₁ μ_ИМТ – оценка ММП среднего САД; IPW на бинарном примере – общее среднее как сумма средних групп с долями групп; правила Рубина: объединенная оценка θ̄ – среднее по розыгрышам Y_mis.</li>
-</ol></li>
-<li><ol start="8" type="1">
-<li>Закон полной дисперсии. Правила Рубина: полная дисперсия T = W + (1 + 1/m) B – средняя дисперсия внутри импутированных наборов данных Ḋ_ℓ плюс дисперсия между ними (слайды Rubin’s rules).</li>
-</ol></li>
-<li>Математическое ожидание E g(Y) убрано с этого слайда 2026-11-26 как не используемое в выводах (D70). Разложение дисперсии тогда же было убрано, а 2026-12-11 возвращено формулой (8) для правил Рубина (D105).</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mvn-density" class="slide level2 compact">
 <h2>Нормальное распределение</h2>
@@ -683,24 +523,6 @@ General
 <p><span class="math inline">\(\mu_1=27\)</span>, <span class="math inline">\(\mu_2=135\)</span>, <span class="math inline">\(\sigma_1=4\)</span>, <span class="math inline">\(\sigma_2=15\)</span>, <span class="math inline">\(\rho=0.6\)</span></p>
 </div>
 </div></div>
-<aside class="notes">
-<ul>
-<li>Одномерное нормальное распределение задается средним μ и дисперсией σ². Многомерное – вектором средних μ и ковариационной матрицей Σ; |Σ| – ее определитель.</li>
-<li>Выражение (y − μ)ᵀΣ⁻¹(y − μ) – квадрат расстояния Махаланобиса от точки y до центра μ. Линии постоянной плотности – эллипсы с центром μ.</li>
-<li>На рисунке μ₁ = 27, μ₂ = 135, σ₁ = 4, σ₂ = 15, ρ = 0.6. Чем темнее цвет, тем выше плотность. Линии – эллипсы с расстоянием Махаланобиса 1, 2 и 3, крестик – вектор средних. Наклон эллипсов отражает положительную корреляцию.</li>
-<li>Рисунок построен по формуле плотности с заданными параметрами, а не по выборке.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="bvn-parametrizations" class="slide level2 compact">
 <h2>Параметризации двумерного нормального распределения</h2>
@@ -733,24 +555,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <p><span class="param-list">Параметры (<span class="math inline">\(\theta\)</span>): <span class="math inline">\((\mu_2,\sigma_2^2,\gamma_0,\gamma_1,\sigma_{1\mid2}^2)\)</span></span></p>
 </div>
 </div>
-<aside class="notes">
-<ul>
-<li>Одно и то же двумерное нормальное распределение можно задать тремя наборами из пяти параметров. Сверху – моментная параметризация: средние, дисперсии и корреляция.</li>
-<li>Снизу – две регрессионные параметризации: маргинальное распределение одной переменной и линейная регрессия другой переменной на нее. Условное среднее линейно, условная дисперсия постоянна и не зависит от значения условной переменной.</li>
-<li>Наклоны связаны с моментами: β₁ = ρσ₂/σ₁, γ₁ = ρσ₁/σ₂; свободные члены β₀ = μ₂ − β₁μ₁, γ₀ = μ₁ − γ₁μ₂. При |ρ| &lt; 1 и положительных дисперсиях переходы между параметризациями взаимно однозначны.</li>
-<li>Две регрессии не являются обратными друг другу: β₁γ₁ = ρ², поэтому γ₁ ≠ 1/β₁, если |ρ| &lt; 1.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="dgp" class="slide level2 compact left-math">
 <h2>Данные для примера: генеративный процесс (DGP)</h2>
@@ -769,19 +573,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <li><span class="math inline">\(\mathrm{E}(\text{САД}\mid \text{ИМТ})=74.25+2.25\times\text{ИМТ}\)</span>, <span class="math inline">\(\quad\beta_{\text{САД}\mid \text{ИМТ}}=\rho\,\sigma_{\text{САД}}/\sigma_{\text{ИМТ}}\)</span>.</li>
 <li><span class="math inline">\(\mathrm{E}(\text{ИМТ}\mid \text{САД})=5.40+0.160\times\text{САД}\)</span>, <span class="math inline">\(\quad\beta_{\text{ИМТ}\mid \text{САД}}=\rho\,\sigma_{\text{ИМТ}}/\sigma_{\text{САД}}\)</span>.</li>
 </ul>
-<aside class="notes">
-<p>DGP – data-generating process, процесс порождения данных. Данные генерируются через независимые Z1,Z2~N(0,1): X=27+4Z1, Y=135+15(0.6Z1+0.8Z2). Это в точности указанное двумерное нормальное распределение. Коэффициенты регрессий – параметры условных средних, а не детерминированные равенства между ИМТ и САД. Остаточные SD равны 12 для Y|X и 3.2 для X|Y. Одна выборка, один seed: 20261124. Те же люди и те же маски пропусков используются при сравнении всех методов. Seed выбран заранее, без подбора результата. RNGkind фиксирован; seed полной выборки, каждой маски и каждого стохастического заполнения сохранены в data/metadata.R. Исходные числа PPTX заменены расчетом этой выборки.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="full-data" class="slide level2 compact">
 <h2>Данные для примера (n = 1000)</h2>
@@ -844,19 +635,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>График и таблица получены из одного объекта ex$complete. Тонкие черные прямые – истинные регрессии E(САД | ИМТ) и E(ИМТ | САД), вычисленные из параметров DGP; тонкая черная линия обозначает истину на всех графиках. Синие прямые и синий столбец θ̂_CD – оценки по полным данным (complete data); коэффициенты, включая свободные члены, рассчитаны lm(). Вторая регрессия, E(ИМТ | САД), изображена на тех же осях; две прямые не обязаны совпадать. SD рассчитано со знаменателем n − 1. Истинные параметры и оценки по конкретной выборке различаются из-за случайности выборки.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mechanisms" class="slide level2 left-math">
 <h2>Missingness mechanisms</h2>
@@ -865,23 +643,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <div class="fragment gray-to-black">
 <p><span class="math display">\[f(M\mid Y,\psi)=f(M\mid Y_{\mathrm{obs}},Y_{\mathrm{mis}},\psi)\]</span></p>
 </div>
-<aside class="notes">
-<ul>
-<li>Механизм пропусков – условное распределение матрицы индикаторов M при полных данных Y = (Y_obs, Y_mis).</li>
-<li>Pr и f обозначают одну и ту же функцию вероятности для индикаторов M; запись через f используется дальше на слайдах правдоподобия.</li>
-<li>ψ – параметры механизма пропусков, в отличие от параметров модели данных θ. В исходном PPTX они обозначены phi; в проекте используется ψ.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="rubin-bio" class="slide level2 compact">
 <h2>Rubin’s Typology</h2>
@@ -972,24 +733,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
   </div>
 </div>
 <p class="rubin-interview" lang="en"><a href="https://www.youtube.com/watch?v=eF12bVsvq2Q&amp;t=117s">Trevor Hastie and Rob Tibshirani with Don Rubin</a> (2024)</p>
-<aside class="notes">
-<ul>
-<li>Donald B. Rubin – автор типологии механизмов пропусков (Rubin, 1976), EM-алгоритма вместе с Dempster и Laird (1977) и множественной импутации (1987). Ему же принадлежат модель потенциальных исходов для причинного вывода (1974), propensity score вместе с Rosenbaum (1983) и диагностика сходимости MCMC вместе с Gelman (1992).</li>
-<li>Число цитирований взято со скриншотов поиска Google Scholar 26.11.2026 (страницы 1–6 выдачи по запросу «donald rubin»). Книга Rubin (1987) <em>Multiple Imputation for Nonresponse in Surveys</em> в таблицу не включена: основной записи в выдаче нет (ее цитирования, по-видимому, попали в запись «Multiple imputation», 35 391, связанную Scholar с книгой van Buuren 2018 года), а найденная запись-дубль «DB Rubio» с 79 цитированиями ошибочна. Для книг Scholar объединяет цитирования разных изданий.</li>
-<li>Подписи в таблице – краткие описания вклада, а не названия статей; книги даны полным названием курсивом. Каждая подпись – ссылка на работу по DOI (проверены через Crossref). Rubin (1984) обычно цитируют как работу, сформулировавшую апостериорные предсказательные проверки; Gelman и Rubin (1992) – как источник диагностики сходимости R̂.</li>
-<li>Интервью: Trevor Hastie и Rob Tibshirani беседуют с Don Rubin о propensity score (YouTube, канал Leda Liang, 11.04.2024); ссылка открывает запись с 1:57.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="rubin-typology" class="slide level2 compact left-math">
 <h2>Rubin’s Typology</h2>
@@ -1008,19 +751,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <div class="typology-block typology-ignorable fragment">
 <p>Ignorable ≈ MCAR, MAR<br>Non-ignorable ≈ MNAR</p>
 </div>
-<aside class="notes">
-<p>MCAR: пропуски не зависят от значений данных. MAR: после учета наблюдаемого зависимость от скрытого исчезает. MNAR: зависимость сохраняется после учета наблюдаемого. Неравенство в формуле MNAR означает, что равенство MAR нарушается хотя бы для некоторых значений Y_mis: вероятность пропуска зависит от ненаблюдаемых значений и после учета Y_obs. MCAR – частный случай MAR. MAR и MNAR нельзя различить только по наблюдаемым данным без дополнительных предположений. Типология Рубина (1976). Потеря пробирки независимо от измеряемых характеристик иллюстрирует MCAR. Для MAR важно условие «после учета Y_obs», а не отсутствие любой связи с пропущенной переменной. Вместо MNAR в литературе встречается обозначение NMAR; Little и Rubin в третьем издании перешли от NMAR к MNAR (2019, примечание 1 к главе 1, с. 28). Ignorable ≈ MCAR, MAR; Non-ignorable ≈ MNAR. Знак ≈, а не =: механизм игнорируем для вывода по правдоподобию, если пропуски MAR (в том числе MCAR) и параметры θ и ψ разделимы (Little и Rubin 2019, Theorem 6.1A, с. 117; подробно – на слайдах ММП). MAR при неразделимых θ и ψ формально не игнорируем; MNAR всегда неигнорируем: механизм нужно моделировать вместе с данными.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="naming" class="slide level2 naming-slide">
 <h2>О названиях</h2>
@@ -1036,23 +766,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <p>Heiss, A. (2022). <em>Marginal and conditional effects for GLMMs with {marginaleffects}</em>.</p>
 </div>
 </div>
-<aside class="notes">
-<ul>
-<li>Цитата – первая фраза записи Andrew Heiss в блоге (29.11.2022, DOI 10.59350/xwnfm-x1827). Дальше он разбирает путаницу с термином «fixed effects».</li>
-<li>Скриншот Википедии показывает ту же проблему на нашей теме: «missing at random» определяется как ситуация, когда «the missingness is not random». Название MAR не означает, что пропуски случайны в бытовом смысле.</li>
-<li>Фрагмент статьи «Missing data» английской Википедии (правка 1374926965), лицензия CC BY-SA 4.0; оставлены первые два предложения раздела.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="hand-terms" class="slide level2">
 <h2>Hand’s Typology</h2>
@@ -1088,29 +801,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
     <figcaption lang="en"><a href="https://www.youtube.com/watch?v=0_pW_f_l8IA">Dark Data: Why What You Don’t Know Matters</a> (Royal Statistical Society, 2021)</figcaption>
   </figure>
 </div>
-<aside class="notes">
-<ul>
-<li><p>Хэнд предложил описательные названия для трех механизмов Рубина: по его словам, терминологию Рубина трудно запомнить людям, далеким от статистики. Новые названия прямо указывают, от каких данных зависит вероятность пропуска: ни от каких (NDD), от наблюдаемых – seen (SDD) или от ненаблюдаемых – unseen (UDD).</p></li>
-<li><p>Пример Хэнда – исследование диеты для снижения веса: ИМТ измеряли еженедельно в течение полугода, часть участников выбыла.</p>
-<ul>
-<li>Кто не смог соблюдать программу питания и не вернулся, выбывал из-за высокого итогового ИМТ, который так и не измерили: UDD, MNAR.</li>
-<li>Участники с небольшим избыточным весом худели медленно, теряли мотивацию и выбывали. Выбывание связано с наблюдаемым исходным ИМТ: SDD, MAR.</li>
-<li>Кто переехал или был слишком занят, выбыл по причинам, не связанным с данными: NDD, MCAR.</li>
-</ul></li>
-<li><p>В одном исследовании одновременно встречаются причины выбывания всех трех типов.</p></li>
-<li><p>Хэнд описывает UDD как зависимость от еще неизвестных значений. В строгом смысле MNAR означает, что зависимость от ненаблюдаемых значений сохраняется и после учета наблюдаемых; так сформулирована третья строка таблицы.</p></li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="m-graphs" class="slide level2">
 <h2>Missingness graphs (m-graphs)</h2>
@@ -1160,27 +850,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <div class="definition-source">
 <p>Mohan, K., &amp; Pearl, J. (2021). Graphical models for processing missing data. <em>Journal of the American Statistical Association</em>, 116(534), 1023–1037.</p>
 </div>
-<aside class="notes">
-<ul>
-<li>Механизмы пропусков можно изобразить направленными ациклическими графами (DAG). Такой граф для неполных данных Мохан и Перл называют m-graph (missingness graph). Слайд взят из прежней редакции лекции («Модель Pearl, Mohan (2020)»); год исправлен по журнальной публикации (2021, препринт arXiv:1801.03583 – 2018).</li>
-<li>Узлы: X – переменная без пропусков (в нашем примере ИМТ); Y – переменная с пропусками (САД); M – индикатор пропуска Y (M = 1 – пропуск, как на слайде нотации); Y* – то, что мы видим в таблице: Y* = Y при M = 0 и Y* = NA при M = 1. Синяя заливка (X, M) – переменные наблюдаются полностью; красная (Y) – переменная содержит пропуски, как в палитре курса; квадрат Y* – наблюдаемый заменитель (proxy) Y, а не самостоятельная переменная.</li>
-<li>Стрелки Y → Y* и M → Y* одинаковы во всех трех графах: они описывают, как из полных данных и индикатора получается наблюдаемая таблица. Механизм задают стрелки, входящие в M.</li>
-<li>MCAR: в M не входит ни одна стрелка, M ⊥ (X, Y).</li>
-<li>MAR: стрелка X → M; при фиксированном X индикатор M не зависит от Y: M ⊥ Y | X. Когда пропуски только в одной переменной Y, это и есть MAR: вероятность пропуска зависит только от наблюдаемого X.</li>
-<li>MNAR: стрелка Y → M; зависимость M от Y сохраняется и при фиксированном X.</li>
-<li>По графам видно, что MCAR – частный случай MAR: если убрать стрелку X → M, MAR-граф превращается в MCAR-граф.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mcar" class="slide level2 compact">
 <h2>MCAR</h2>
@@ -1253,19 +922,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>Синие точки – наблюдаемые пары; красные крестики – скрытые значения, известные только в симуляции. Черточки у осей (rug) показывают значения переменных: ИМТ наблюдается полностью (синие), у САД синие – наблюдаемые значения, красные – пропущенные. Тонкие черные прямые и черная точка – истина, толстые синие прямые и синяя точка – оценки по полным случаям. Отбор случаен: систематического сдвига распределения нет, но информации меньше. Различия в таблице – результат одной реализации. Жирным в таблице выделены оценки, смещенные при этом механизме и методе: по 3000 репликациям Monte Carlo |смещение| больше 10 MCSE (data/simulation-summary.csv). Выделение не зависит от этой конкретной выборки. Маска MCAR генерируется независимыми Bernoulli(0.35), поэтому фактическая доля не обязана равняться ровно 35%. Средние и коэффициенты корректной линейной регрессии сохраняют несмещенность; SD и корреляцию не объявляем строго несмещенными в конечной выборке. Полные случаи разбираются по переменным: параметры ИМТ – по всем 1000 значениям, параметры САД – по наблюдаемым значениям, корреляция и регрессии – по строкам, где наблюдаются обе переменные.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mar" class="slide level2 compact">
 <h2>MAR</h2>
@@ -1338,19 +994,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>Для E(САД | ИМТ) отбор зависит только от предиктора: условная модель сохраняется. Для E(ИМТ | САД) отбор зависит от отклика: модель меняется. Жирным в таблице выделены оценки, смещенные при этом механизме и методе: по 3000 репликациям Monte Carlo |смещение| больше 10 MCSE (data/simulation-summary.csv). Выделение не зависит от этой конкретной выборки. ИМТ наблюдается у всех; высокая величина ИМТ повышает вероятность пропуска САД. Полные случаи разбираются по переменным: ИМТ наблюдается полностью, поэтому μ_ИМТ и σ_ИМТ в столбце CC считаются по всем 1000 значениям и не смещены; μ_САД и σ_САД – по наблюдаемым САД; корреляция и регрессии – по полным парам. Отбор меняет распределение наблюдаемых САД и корреляцию. Несмещенность коэффициентов прямой регрессии следует из механизма и корректной модели условного среднего, а не из близости единственного рассчитанного наклона к 2.25.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="binary-mar" class="slide level2 compact">
 <h2>MAR и IPW</h2>
@@ -1426,23 +1069,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 </tr>
 </tbody>
 </table>
-<aside class="notes">
-<p>Ожирение – ИМТ ≥ 30. Пропуск САД: 80% без ожирения, 10% при ожирении; внутри группы пропуск не зависит от САД. Средние в группах по полным случаям несмещены, но доля людей с ожирением среди полных случаев – 58.8% вместо 21.1%, поэтому общее среднее смещено. Веса IPW возвращают группам их долю в выборке. На рисунке синие точки – наблюдаемые САД, красные крестики – скрытые значения (известны только в симуляции). В каждой группе тонкая черная черта – истинное среднее группы, толстая синяя – среднее полных случаев. Общие (маргинальные) средние – треугольники острием в ось Y: черный залитый слева от оси – истинное общее среднее 135; справа, внутри рисунка, синий контурный – общее среднее полных случаев, синий залитый – оценка IPW. Горизонтальный разброс точек внутри группы – только для наглядности. Вероятности пропуска 0.80 (ИМТ &lt; 30) и 0.10 (ИМТ ≥ 30) выбраны, чтобы смещение CC было хорошо видно: пропуск чаще в большей группе с меньшим ИМТ, и среди полных случаев преобладают люди с ожирением, поэтому общее среднее CC завышено (раньше было 0.10 / 0.80 и CC занижало среднее примерно на 2.6). Оценка IPW (133.9) отличается от оценки по полным данным (135.1) из-за случайной ошибки: в группе ИМТ &lt; 30 наблюдается только 138 значений САД из 789, и их среднее (130.1) отличается от среднего группы по полным данным (131.6).</p>
-<p>Это та же исходная выборка 1000 человек, но дополнительная бинарная MAR-маска с seed 20261150. Популяционные средние в группах вычислены через усеченное нормальное распределение ИМТ; разность равна 15.5. Наблюдаемая разность 17.8 не обязана точно совпадать с ней. Для количественного предиктора аналог: при нашей MAR-маске условная модель E(САД | ИМТ) сохраняется, а маргинальные моменты и обратная регрессия меняются.</p>
-<p>Внутри группы вес постоянный, поэтому взвешенное среднее группы равно среднему ее полных случаев. Общая оценка – оценка Хайека (нормированная), а не ненормированная оценка Хорвица–Томпсона; здесь она равна сумме средних групп с долями групп в полной выборке. IPW только вводится в курсе: его свойства (смещение, покрытие) мы не оцениваем.</p>
-<p>Расширение идеи. Вероятность наблюдения можно оценивать логистической регрессией на любые наблюдаемые предикторы пропуска; те же веса применяют к оценочным уравнениям регрессии. В сквозной MAR-выборке π̂ – логистическая регрессия наблюдаемости САД на ИМТ: веса от 1.0 до 10.0, эффективный размер n_eff = (Σ w)² / Σ w² ≈ 476 из 649 полных случаев. Требуются MAR относительно используемых предикторов, корректная модель вероятности наблюдения и positivity. Оцененные вероятности и нормировка не дают точной несмещенности в конечной выборке; основное свойство – состоятельность при этих условиях.</p>
-<p>Сложности с оценкой неопределенности. Большие веса увеличивают вариабельность оценок. SE должны учитывать, что веса оценены: sandwich с подходящими оценочными уравнениями либо бутстреп с повторной оценкой весов в каждой выборке. Обычные SE функции lm с аргументом weights не являются корректными IPW SE: веса там задают относительные точности, а не число повторений. Усечение весов меняет компромисс между смещением и дисперсией. В отдельной симуляции (3000 репликаций, MAR по ИМТ) эмпирическая SE среднего САД по IPW равна 1.00, смещение -0.025 при MCSE 0.018. Покрытие IPW не рассчитывается. AIPW добавляет модель исхода; это отдельная тема. Источники: Little и Rubin (2019), §3.3; Carpenter et al.&nbsp;(2023), с. 361; Seaman &amp; White (2013), https://doi.org/10.1177/0962280210395740; Li et al.&nbsp;(2013), https://pmc.ncbi.nlm.nih.gov/articles/PMC3998729/.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mnar" class="slide level2 compact">
 <h2>MNAR</h2>
@@ -1515,19 +1141,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>Для E(САД | ИМТ) отбор идет по отклику. Для E(ИМТ | САД) – только по предиктору: в данном примере обратная регрессия остается корректной. Жирным в таблице выделены оценки, смещенные при этом механизме и методе: по 3000 репликациям Monte Carlo |смещение| больше 10 MCSE (data/simulation-summary.csv). Выделение не зависит от этой конкретной выборки. Это специальный механизм: отбор зависит строго от САД и после его фиксации не зависит от ИМТ. Поэтому модель ИМТ|САД в полных случаях сохраняется, хотя механизм пропуска САД называется MNAR. Нельзя обобщать результат на любой MNAR. Красные скрытые значения используют только для иллюстрации, никогда для подгонки моделей на неполных данных или для импутации.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="check-mechanism" class="slide level2">
 <h2>Определение механизма по данным</h2>
@@ -1547,23 +1160,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <li class="fragment">не можем включить их в субстантивную модель, иначе изменится смысл ее параметров.</li>
 </ul></li>
 </ul>
-<aside class="notes">
-<p>В симуляции механизм задан, поэтому его название известно. На реальных данных механизм выбирают по предметным соображениям: наблюдаемые данные не содержат информации, нужной для проверки MAR или MNAR (Enders 2022, §1.4, с. 14; Carpenter et al.&nbsp;2023, с. 15).</p>
-<p>Строки с пропуском и без него сравнивают по наблюдаемым переменным (Little и Rubin 2019, §3.2, с. 50; Enders 2022, с. 15). Тест Литтла (1988) одновременно сравнивает средние всех паттернов с оценками ММП; статистика приближенно распределена по χ² (Enders 2022, с. 16–17). В R он реализован функцией naniar::mcar_test(). Регрессия M на наблюдаемые переменные: значимые коэффициенты свидетельствуют против MCAR.</p>
-<p>Отсутствие различий необходимо, но недостаточно для MCAR: мощность проверки ограничена, особенно при малой доле пропусков; при 50% пропусков группы сбалансированы и мощность максимальна (Enders 2022, с. 15–16; Little и Rubin 2019, с. 50). Значимое различие возникает и при MAR, и при MNAR, поэтому опровергается только MCAR (Enders 2022, с. 15). Отдельные гипотезы MNAR проверяемы лишь при дополнительных допущениях модели (Hand, гл. 8).</p>
-<p>Проверка MCAR мало что меняет на практике: ММП и множественная импутация не требуют MCAR, и результат проверки не меняет рекомендацию использовать эти методы. Raykov (2011): «the desirability of the MCAR condition has been frequently overrated» (цит. по Enders 2022, с. 14).</p>
-<p>MAR зависит от набора учтенных переменных. Если пропустить переменную, связанную и с пропуском, и с исходом, получится MNAR по упущению – «MNAR by omission» (Enders 2022, §1.5, с. 17–18). MAR делают правдоподобнее, включая переменные, которые предсказывают и значение, и пропуск (Little и Rubin 2019, Example 1.17, с. 13). Вспомогательные переменные по Collins et al.&nbsp;(2001), в изложении Enders (2022, с. 19): связанные и с переменной, и с пропуском, снижают смещение; связанные только с переменной повышают точность; связанные только с пропуском пользы не дают. Если добавить вспомогательную переменную ковариатой в субстантивную модель, меняется смысл ее параметров: наклон становится частным (Enders 2022, с. 18–19). Поэтому такие переменные учитывают при обработке пропусков (ММП, множественная импутация), а субстантивную модель не меняют.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="strat-density" class="slide level2">
 <h2>Стратифицированный анализ по пропускам</h2>
@@ -1576,20 +1172,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 </div>
 </div>
 </div>
-<aside class="notes">
-<p>Строки сквозной выборки разделены по пропуску САД. Синие линии – строки, где САД наблюдается; красные – строки, где САД пропущен; тонкая черная – все 1000 наблюдений. Верхний ряд – ИМТ: он наблюдается у всех, поэтому такое сравнение доступно и на реальных данных. Нижний ряд – САД: красная линия описывает скрытые значения, которые известны только в симуляции.</p>
-<p>При MCAR распределения в группах совпадают в обоих рядах. При MAR и MNAR в верхнем ряду у строк с пропуском ИМТ выше: сравнение опровергает MCAR, но картины похожи, и по ним нельзя отличить MAR от MNAR. Нижний ряд показывает скрытую истину: при обоих механизмах пропущенные значения САД выше наблюдаемых. Плотности – ядерные оценки (density() в R) по одной выборке; шкала плотности общая в каждом ряду. Источник идеи сравнения: Little и Rubin (2019), с. 50; Enders (2022), с. 15.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="methods-overview" class="slide level2 compact">
 <h2>Методы анализа неполных данных</h2>
@@ -1625,19 +1207,6 @@ Y_1\mid Y_2\sim\mathcal N(\gamma_0+\gamma_1Y_2,\ \sigma_{1\mid2}^2)\]</span> <sp
 <li>Multiple imputation</li>
 </ul>
 </div></div>
-<aside class="notes">
-<p>Группы методов следуют классификации Little и Rubin (2019, §1.4, с. 23–25): процедуры по полностью наблюдаемым строкам, взвешивание, импутация, методы на основе модели; сами авторы подчеркивают, что категории не взаимоисключающие. Ad hoc методы соответствуют разделу 1.3 и таблице 1.1 книги ван Бурена (FIMD): удаление строк, импутация средним, регрессионная и стохастическая регрессионная импутация, LOCF, BOCF, индикаторный метод. kNN – hot deck с метрикой близости, LOCF разобран в том же разделе о hot deck (Little и Rubin 2019, §4.3.2, Examples 4.10 и 4.12). Unconditional и conditional mean imputation – термины Little и Rubin (2019, §4.2.1–4.2.2). Ad hoc методы в общем случае не дают валидного вывода при MAR: часть из них смещает оценки, одиночная импутация занижает неопределенность. Частные случаи, когда метод работает, разбираются отдельно – например, регрессия по полным случаям при M ⊥ Y | X. Missing indicator и missing category смещают оценки даже при MCAR. Методы правой колонки корректны при MAR, если верны их модели: модель вероятности наблюдения для IPW, модель данных для ММП, байесовских моделей и множественной импутации. FIML – прямая максимизация наблюдаемого правдоподобия; SEM approach – та же оценка ММП в программах для моделей структурных уравнений; EM – алгоритм поиска оценки ММП.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="complete-cases" class="slide level2 comparison">
 <h2>Complete Case Analysis</h2>
@@ -1724,19 +1293,6 @@ MNAR</th>
 </tbody>
 </table>
 </div>
-<aside class="notes">
-<p>Оценки по полным случаям для той же выборки при трех механизмах; θ̂_CD – оценки по полным данным (опорные значения). Жирным выделены оценки, смещенные при этом механизме: по 3000 репликациям Monte Carlo |смещение| больше 10 MCSE (data/simulation-summary.csv). Выделение не зависит от этой конкретной выборки; в регрессиях выделяется только смещенный коэффициент. Полные случаи разбираются по переменным: параметры ИМТ – по всем 1000 значениям, параметры САД – по наблюдаемым значениям, корреляция и регрессии – по полным парам. При MCAR смещения нет; цена – потеря точности. При MAR (пропуск САД зависит от ИМТ) регрессия E(САД | ИМТ) несмещена: отбор идет по предиктору; смещены моменты САД, корреляция и обратная регрессия. При MNAR (пропуск зависит от САД) – наоборот: смещена E(САД | ИМТ), а E(ИМТ | САД) в этом специальном механизме сохраняется. Это не общее свойство любого MNAR.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="cc-loss" class="slide level2 compact">
 <h2>Complete Case Analysis</h2>
@@ -1769,19 +1325,6 @@ MNAR</th>
 <li><span class="math inline">\(p=10,\ q=5\%\)</span>: <strong>59.9%</strong> полных строк.</li>
 </ul>
 </div></div>
-<aside class="notes">
-<p>Схема слева – учебный пример: 20 строк, 4 переменные, по 5 пропусков в Y2, Y3 и Y4 в разных строках. Под столбцами – доли пропусков. Пропуски не пересекаются, поэтому неполны 75% строк, хотя наблюдается больше 80% значений. Каждый пропуск исключает из анализа все остальные измерения этой строки, и эффективность резко падает. Независимость пропусков – условие формулы справа, а не худший возможный случай. При независимых 25% пропусков в трех переменных полных строк было бы 0.75³ ≈ 42%, при непересекающихся – 25%; при сильном совпадении масок полных строк больше. В РКИ исключение участников может изменить целевую популяцию анализа и требует согласования с estimand и стратегией ITT; оно не обязательно разрушает баланс рандомизации при строго MCAR.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="cc-valid" class="slide level2 compact">
 <h2>Complete Case Analysis</h2>
@@ -1795,19 +1338,6 @@ MNAR</th>
 <ul>
 <li class="fragment">Пропуски только в отклике, MAR при ковариатах модели, вспомогательных переменных нет: строки без отклика не несут информации о коэффициентах, CC совпадает с ММП.</li>
 </ul>
-<aside class="notes">
-<p>Здесь M – индикатор неполноты строки (M = 1, если в переменных анализа есть пропуск). MCAR: полные случаи – случайная подвыборка, смещения нет, теряется только точность (Little и Rubin 2019, §3.2, с. 48–49; FIMD, табл. 1.1). Регрессия: оценки коэффициентов по полным случаям несмещены, если вероятность полной строки зависит от предикторов, но не от отклика; это включает MNAR-механизмы, где пропуск ковариаты зависит от ее собственного значения (Little и Rubin 2019, Example 3.3, с. 49; Carpenter et al.&nbsp;2023, §1.6.2, с. 28; FIMD §2.7). Условие требует корректной спецификации модели. Отношение шансов: если вероятность наблюдения зависит только от исхода, коэффициенты логистической регрессии, кроме свободного члена, несмещены – основа исследований «случай–контроль» (Little и Rubin 2019, Example 3.4, с. 49; Carpenter et al.&nbsp;2023, §1.6.4, с. 30–31; FIMD §2.7). Свойство не выполняется, если пропуски есть и в исходе, и в X. Оптимальность: при пропусках только в отклике и MAR при данных ковариатах строки без отклика дают в правдоподобие множитель 1 и не несут информации о коэффициентах; анализ полных случаев полностью эффективен (Little и Rubin 2019, гл. 2, с. 29; §3.2, с. 48; Carpenter et al.&nbsp;2023, §1.6.1, с. 24–25). FIMD §2.7: complete-case analysis и множественная импутация в этом случае эквивалентны, и предпочтителен более простой complete-case analysis. Для величин, зависящих от маргинального распределения отклика (среднее, R²), нужен MCAR. Если есть вспомогательные переменные, связанные с откликом, ММП и MI используют их и выигрывают в точности (Carpenter et al.&nbsp;2023, с. 25–27). Дополнительно: если неполна ковариата, а интересует коэффициент именно при ней, потеря эффективности CC может быть невелика – неполные строки мало информируют о частной связи (Little и Rubin 2019, Example 3.3, с. 49). При малой доле неполных строк выигрыш от других методов тоже мал (Little и Rubin 2019, §1.4, с. 24; §3.2, с. 47). Это «почти без потерь», а не оптимальность.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="available-cases" class="slide level2 compact">
 <h2>Available Case Analysis</h2>
@@ -1866,19 +1396,6 @@ MNAR</th>
 <li class="fragment">Статистические свойства схожи с complete case analysis.</li>
 <li class="fragment">Матрица попарных ковариаций должна быть положительно определенной; это может нарушаться.</li>
 </ul>
-<aside class="notes">
-<p>Available case (pairwise deletion): средние оцениваются по всем наблюдаемым значениям каждой переменной, ковариации – по всем строкам, где наблюдаются обе переменные пары. Пример показывает, почему этого достаточно для линейной регрессии: коэффициенты зависят только от вектора средних и ковариационной матрицы. lm по исходным данным и lavaan::sem по одним только моментам полных данных дают одинаковые коэффициенты. Available case подставляет в ту же формулу попарные оценки моментов. Данные: демонстрационный набор (seed 20261154, n = 1000, data/ac-demo.csv) без пропусков; Y2, Y3, Y4 – стандартные нормальные с попарной корреляцией 0.3, Y1 = 2 + Y2 + 0.5 Y3 − 0.5 Y4 + ε, ε ~ N(0, 1). Свойства по FIMD (табл. 1.1): для несмещенности средних, коэффициентов регрессии и корреляций, как и для complete case, нужен MCAR. Единого n для матрицы, собранной из разных пар, нет, поэтому оценка SE сложна. Матрица из попарных оценок может не быть положительно определенной: элементы получены на разных подвыборках и могут быть совместно несовместимы. Пример: 12 строк, по 4 наблюдения на каждую пару, r₁₂ = r₁₃ = 1 и r₂₃ = −1 – собственные значения 2, 2, −1 (pairwise_example(), data/pairwise-example.csv). Такую матрицу нельзя использовать для регрессии, PCA или SEM. Предупреждение есть в документации R: https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mean-imputation" class="slide level2 compact">
 <h2>Mean imputation (marginal / unconditional mean imputation)</h2>
@@ -1949,19 +1466,6 @@ MNAR</th>
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>Пропуски САД заполнены средним наблюдаемых САД: Ỹ^{(i)} = Ȳ_obs для M^{(i)}_{САД} = 1. Синие точки – наблюдения; красные крестики – скрытые значения (α = 50%), красные треугольники – импутации (α = 100%). Толстые красные линии и точка – оценки по заполненным данным, тонкие черные – истина. Среднее наблюдаемых САД сохраняется, но разброс сжимается и связи искажаются. При MAR наблюдаемое среднее само смещено. При MCAR среднее наблюдаемых САД – несмещенная оценка популяционного среднего; замена пропусков этим значением не изменяет саму оценку среднего. Но обычная SE, вычисленная по заполненным 1000 строкам, не учитывает импутацию. ИМТ не изменяется ни при одном методе. Утверждение «смещены все оценки» к нему неприменимо. Дисперсия после импутации: s²_mean = (n_obs − 1)/(n − 1) × s²_obs – точное тождество выборочной дисперсии при замене всех пропусков одним наблюдаемым средним. В каждой заполненной таблице n = 1000, но число реально наблюденных САД не увеличилось. В простой регрессии с интерсептом наклон E(ИМТ | САД) после импутации САД средним совпадает с наклоном по полным случаям; свободный член может меняться. Жирным в таблице выделены оценки, смещенные при этом механизме и методе: по 3000 репликациям Monte Carlo |смещение| больше 10 MCSE (data/simulation-summary.csv). Выделение не зависит от этой конкретной выборки. θ̂_MI – обозначение mean imputation в этом курсе; не путать с multiple imputation.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="regression-imputation" class="slide level2 compact">
 <h2>Regression imputation (conditional mean imputation)</h2>
@@ -2032,19 +1536,6 @@ MNAR</th>
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>Пропуски заполнены прогнозом условного среднего: Ỹ^{(i)} = β̂₀ + β̂₁ X^{(i)} для M^{(i)}_{САД} = 1. Модель lm(SBP ~ BMI) обучается только на наблюдаемых САД. Предсказания не используют скрытые истинные значения. При корректной условной модели и MCAR или MAR метод прогнозирует условное среднее. Но у заполненных значений нет остаточного разброса: SD занижается, корреляция завышается. Наклон E(САД | ИМТ) совпадает с CC; обратная регрессия и корреляция меняются из-за искусственного уменьшения остаточной дисперсии. Обучающие остатки ортогональны матрице дизайна, а у заполненных строк остатки относительно предсказанной прямой равны нулю, поэтому повторная OLS-подгонка возвращает те же коэффициенты – алгебраическое тождество, проверяемое в tests/validate_example.R. Коэффициенты совпадают с оценками по полным случаям, а не обязательно с оценками на полной исходной выборке. Жирным в таблице выделены оценки, смещенные при этом механизме и методе: по 3000 репликациям Monte Carlo |смещение| больше 10 MCSE (data/simulation-summary.csv).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="stochastic-imputation" class="slide level2 compact">
 <h2>Stochastic regression imputation</h2>
@@ -2115,19 +1606,6 @@ MNAR</th>
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>Пропуски заполнены прогнозом с добавленным шумом: Ỹ^{(i)} = β̂₀ + β̂₁ X^{(i)} + ε^{<em>(i)}, ε^{</em>(i)} ~ N(0, σ̂²_{Y|X}). Остаточный SD берем из sigma(lm(SBP ~ BMI)), то есть с n_obs − 2 степенями свободы; для каждого механизма задан отдельный seed шума. Шум возвращает остаточный разброс. Но это одно заполнение (m = 1) с фиксированными оценками параметров: обычный анализ не учитывает всю неопределенность импутации, и оценки дополнительно зависят от случайного заполнения. При корректной модели и MCAR или MAR заполнение может воспроизводить распределение и связи в больших выборках, однако не гарантирует точной несмещенности всех нелинейных статистик при конечном n.&nbsp;При MNAR добавление шума не исправляет неверное условное распределение. Значения таблицы вычислены по тем же заполненным данным, которые показаны на графике. Жирным в таблице выделены оценки, смещенные при этом механизме и методе: по 3000 репликациям Monte Carlo |смещение| больше 10 MCSE (data/simulation-summary.csv).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="missing-category" class="slide level2 compact">
 <h2>Missing category method</h2>
@@ -2140,19 +1618,6 @@ MNAR</th>
 </div>
 </div>
 </div>
-<aside class="notes">
-<p>Генерация данных (отдельный пример, seed 20261151, n = 800): 1. Пол: I(мужчина) ~ Bernoulli(0.5). 2. ИМТ при заданном поле: у женщин N(29, 2²), у мужчин N(25, 2²) – женщины в этом примере в среднем на 4 кг/м² тяжелее. 3. САД = 95 + 1 × ИМТ + 12 × I(мужчина) + ε, ε ~ N(0, 8²) независимо: при фиксированном поле каждый лишний кг/м² повышает САД на 1 мм рт. ст., мужчины на 12 мм рт. ст. выше. 4. Пропуск пола: MCAR, вероятность 0.35 для каждой строки независимо от всех переменных. Откуда смешение. Пол связан и с ИМТ (у женщин выше), и с САД (у мужчин выше). Если пол не учитывать, высокий ИМТ указывает скорее на женщину, а значит на более низкое САД. Внутри категории «Missing» женщины и мужчины смешаны, поэтому связь ИМТ и САД там отрицательна, хотя внутри каждого пола она положительна. Модель с категорией Missing задает один общий наклон ИМТ для всех трех категорий, и эта отрицательная связь тянет его вниз. Маска MCAR этого не исправляет: проблема в потере информации о поле, а не в механизме пропусков. Этот иллюстративный DGP не описывает клиническую популяцию. Слева пол известен у всех: оранжевые точки – женщины, бирюзовые – мужчины; линии – отдельные линейные регрессии САД на ИМТ в каждой группе. Справа пол пропущен у 35% строк (красные точки, «Нет данных»); линии – отдельные регрессии в трех группах: женщины, мужчины, нет данных. У женщин и мужчин наклон положительный и близок к 1, в группе без данных о поле прямая идет вниз. Коэффициенты: истина – свободный член 95, ИМТ 1, мужчины 12; по полным данным – 96.22, 0.933, 12.74; в модели с категорией Missing – 118.82, 0.151, 9.50, дополнительный коэффициент Missing 5.43 (он не является эффектом биологической категории). Внутри категории Missing пол не учтен, и наклон ИМТ по этим строкам равен −0.62: в Missing смешаны группы с разным распределением ИМТ и САД. Отдельная категория сохраняет строки, но не восстанавливает контроль смешения; остаточное смешение возникает даже при MCAR-маске, и общий наклон модели смещается. Эта одна выборка иллюстрирует механизм; не объявляем ее разницу оценкой Monte Carlo смещения. Greenland &amp; Finkle (1995), Jones (1996). Цвет скрытого пола на рисунке не показан: в реальных данных он неизвестен.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="missing-indicator" class="slide level2 compact">
 <h2>Missing indicator method</h2>
@@ -2260,19 +1725,6 @@ MNAR</th>
 <li class="fragment">Особое применение – исходные ковариаты в РКИ: назначение вмешательства не зависит от ковариат.</li>
 <li class="fragment">Прогнозирование: само наличие пропуска может быть предиктором.</li>
 </ul>
-<aside class="notes">
-<p>Иллюстрация без симуляции: Y наблюдается полностью, X – бинарная переменная, в Z два пропуска. Пропуски Z заменяем константой (здесь 0) и добавляем в модель индикатор пропуска M_Z (1 – значение Z было пропущено). Наблюдаемые значения синие, NA и подставленные нули красные; индикатор M_Z всегда наблюдаем. Для категориального признака вместо этого иногда вводят категорию «missing» (предыдущий слайд). Проблема для вывода: в группе «missing» объединены разные истинные значения ковариаты, контроль смешения может оказаться неполным, коэффициенты экспозиции и ковариат могут смещаться даже при MCAR. Корректный прогноз, оценка эффекта лечения и интерпретация коэффициента ковариаты – разные цели; успех для одной не гарантирует успеха для остальных. Исходные ковариаты в РКИ: при подходящей модели метод сохраняет наблюдения и корректность оценки эффекта рандомизированного лечения, поскольку лечение не зависит от ковариат. Прогнозирование: сам пропуск может быть предиктором; качество проверяют на данных с реалистичным процессом пропусков (Carpenter et al.&nbsp;2023, §8.8.2, с. 210). В наблюдательном исследовании заполнение ковариаты константой с индикатором пропуска не гарантирует устранения смешения. Для РКИ исключение касается эффекта лечения, а не всех коэффициентов и всех моделей. Работа White &amp; Thompson (2005) рассматривает нормальные исходы и исходные ковариаты; ее результат не следует безусловно переносить на нелинейные модели. https://doi.org/10.1002/sim.1981. В прогнозировании полезность индикатора проверяют внешней валидацией и учитывают возможные изменения процесса измерения между обучением и применением.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="locf" class="slide level2 compact">
 <h2>LOCF</h2>
@@ -2291,19 +1743,6 @@ MNAR</th>
 <li class="fragment">Смещенные оценки даже при MCAR, если есть временной тренд.</li>
 <li class="fragment">Эффект может быть как занижен, так и завышен – в зависимости от того, в какой группе выбывают чаще.</li>
 </ul>
-<aside class="notes">
-<p>LOCF (last observation carried forward): после выбывания переносим последнее измеренное значение, Ỹ^{(i)}_t = Y<sup>{(i)}_{k</sup>{(i)}} при t &gt; k^{(i)}, где k^{(i)} – последний наблюдавшийся визит. BOCF (baseline observation carried forward) переносит исходное значение вместо последнего. LOCF предполагает, что после выбывания состояние не меняется; BOCF – возврат к исходному уровню. При динамике заболевания это часто неправдоподобно: Little и Rubin (2019, Example 4.12, с. 80) – «the often unrealistic assumption that the value of the outcome remains unchanged after dropout»; FIMD §1.3.6. В FIMD (табл. 1.1) LOCF не дает несмещенных оценок ни среднего, ни коэффициентов, ни корреляций даже при MCAR. Метод не гарантирует «консервативный» результат: смещение эффекта может иметь любой знак. Однократные подстановки не учитывают неопределенность; обычные SE и тесты могут быть некорректны. LOCF меняет данные на основании сильного предположения о траектории после выбывания; его нужно обосновывать, а не считать нейтральным заполнением. Рисунок (seed 20261157, data/locf-example.csv): по 5 участников в группах лечения и контроля, визиты 0, 3, 6, 9, 12 месяцев; среднее 50 + c_g × t (t – номер визита), c_лечение = −1, c_контроль = −2 – состояние ухудшается в обеих группах, в контроле быстрее; индивидуальные уровень, наклон и шум. Слева полные траектории: синие тонкие линии – участники (темно-синие – лечение, светло-синие – контроль), толстые – средние групп. В двух других панелях на тех же траекториях двое из пяти участников (2 и 4) выбывают после 3-го месяца только в одной группе; схема задана заранее. Красные крестики с непрозрачностью 50% – скрытые значения, красные треугольники и штрих – значения, подставленные LOCF; толстые красные линии – средние групп после LOCF, тонкие черные – средние полных данных. Эффект «лечение − контроль» на 12-м месяце: по полным данным 4.6; при выбывании в контроле 2.2 (LOCF завышает исход контроля, эффект занижен; ожидаемое смещение по модели −2 × 3 × 2/5 = −2.4); при выбывании в лечении 5.1 (LOCF завышает исход в группе лечения, эффект завышен; ожидаемое смещение +1 × 3 × 2/5 = +1.2, в этой выборке меньше). Это одна иллюстративная выборка. Регуляторная позиция (сверено по первоисточникам 2026-11-26). LOCF формально не запрещен. National Research Council (2010), The Prevention and Treatment of Missing Data in Clinical Trials (доклад по заказу FDA), гл. 6, рекомендация 10: single imputation methods like LOCF and BOCF «should not be used as the primary approach to the treatment of missing data unless the assumptions that underlie them are scientifically justified». EMA, Guideline on Missing Data in Confirmatory Clinical Trials (EMA/CPMP/EWP/1776/99 Rev.&nbsp;1, 2010), §6.3.1: LOCF дает несмещенную оценку эффекта «only under certain restrictive assumptions» и не всегда консервативен; при ухудшающемся состоянии (пример – болезнь Альцгеймера) LOCF дает слишком оптимистичные результаты в обеих группах, и если в активной группе выбывают раньше (например, из-за нежелательных явлений), сравнение «may be biased in favour of the test product» – такой анализ «is not considered appropriate». При состояниях со спонтанным улучшением (депрессия) LOCF может быть консервативным, если в экспериментальной группе выбывают раньше и чаще; заведомо консервативный основной анализ регулятор считает убедительным. BOCF уместен, например, в исследованиях хронической боли, если после прекращения лечения боль возвращается к исходному уровню. ICH E9(R1) (2019) переводит вопрос в рамку эстимандов; упоминание LOCF в его тексте не проверялось. Enders (2022, с. 31): вопреки распространенному мнению LOCF не обязательно консервативен и может преувеличивать различия групп (Cook, Zeng &amp; Yi 2004; Liu &amp; Gould 2002; Mallinckrodt et al.&nbsp;2001; Molenberghs et al.&nbsp;2004). Прежний интерактив LOCF (доли выбывания, изменение за визит) из презентации убран по решению пользователя; его модель та же: c_T = −1, c_C = −2.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="maximum-likelihood" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2321,19 +1760,6 @@ MNAR</th>
 <li class="fragment"><strong>Асимптотическая эффективность.</strong></li>
 <li class="fragment"><strong>Инвариантность:</strong> <span class="math inline">\(g(\widehat\theta_{\mathrm{ML}})\)</span> – ММП-оценка <span class="math inline">\(g(\theta)\)</span>.</li>
 </ol>
-<aside class="notes">
-<p>I_1 – информация на одно наблюдение. ММП не гарантирует точной несмещенности в конечной выборке: например, нормальная ML-дисперсия использует делитель n. Регулярность включает локальную гладкость, идентифицируемость и невырожденную информацию; на границе параметрического пространства стандартная асимптотика может не работать. Асимптотическая эффективность понимается в регулярном параметрическом классе: дисперсия асимптотически достигает границы Крамера–Рао. Не утверждаем, что любая конечновыборочная оценка достигает этой границы.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ml-normal" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2358,19 +1784,6 @@ MNAR</th>
 \widehat\beta_0=\bar y_2-\widehat\beta_1\bar y_1,\qquad
 \widehat\rho=\frac{\widehat\sigma_{12}}{\widehat\sigma_1\widehat\sigma_2}\]</span></p>
 </div></div>
-<aside class="notes">
-<p>Полные данные, без пропусков. Аналитические решения получаются приравниванием производных log L к нулю. Делитель n, а не n − 1: ММП-оценка дисперсии смещена в конечной выборке (E σ̂² = (n − 1)/n × σ²), это не противоречит асимптотическим свойствам. По инвариантности ММП-оценки параметров регрессионной параметризации (β₀, β₁, σ²_{2|1}), корреляции и любых других функций θ получаются подстановкой μ̂ и Σ̂ – как на слайде «Параметризации двумерного нормального распределения». Обозначения β₀, β₁ – параметры условного распределения y₂ | y₁.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="observed-likelihood" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2394,19 +1807,6 @@ MNAR</th>
 <p><span class="eq-ref">(2)</span></p>
 </div>
 </div>
-<aside class="notes">
-<p>Наблюдаем Y_obs и M, а Y_mis – нет. Поэтому сначала нужна плотность наблюдаемых данных f(Y_obs, M | θ, ψ), не зависящая от пропущенных значений: интегрируем совместную плотность по Y_mis (маргинальное распределение, формула (1)). Правдоподобие на этом слайде еще не вводим: к нему переходим только в конце вывода на следующем слайде. Две факторизации одного совместного распределения. При MNAR ненаблюдаемая часть требует дополнительных допущений. В selection model сначала задаем распределение полных данных, затем механизм. В pattern-mixture задаем распределения внутри паттернов и их доли. На слайде θ без индекса, но в этой факторизации это параметры распределений внутри паттернов – свои для каждого значения M, а не те же θ, что в selection model; популяционный параметр – их смесь с весами Pr(M) (Enders 2022, §9.3, с. 350–351; у Little и Rubin – параметры ξ и ω). Дельта-сдвиги – пример дополнительных допущений для анализа чувствительности, а не идентификация из данных. Цвета: наблюдаемые Y_obs и M синие, ненаблюдаемые Y_mis красные. В обеих факторизациях полные данные записаны как Y = (Y_obs, Y_mis). Little (1993), Pattern-mixture models for multivariate incomplete data.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mar-factorization" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2443,19 +1843,6 @@ MNAR</th>
 <div class="fragment">
 <p><span class="math display">\[\hphantom{\begin{array}{l}f(\color{#006CC2}{Y_{\mathrm{obs}}},\color{#006CC2}{M}\mid\theta,\psi)\\L(\theta,\psi;\color{#006CC2}{Y_{\mathrm{obs}}},\color{#006CC2}{M})\end{array}}\llap{\widehat\theta_{\mathrm{ML}}\,}=\arg\max_\theta L(\theta,\psi;\color{#006CC2}{Y_{\mathrm{obs}}},\color{#006CC2}{M})\;\overset{\theta\,{\perp\!\!\!\perp}\,\psi}{=}\;\arg\max_\theta L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})\]</span></p>
 </div>
-<aside class="notes">
-<p>Вывод идет на плотностях; правдоподобие появляется только в конце. Шаги: (1) плотность наблюдаемых данных – интеграл совместной плотности по Y_mis; (2) selection model – цепное правило; MAR – f(M | Y_obs, Y_mis, ψ) = f(M | Y_obs, ψ) при любых Y_mis и ψ (условная независимость M и Y_mis при данных Y_obs, формула (4)); множитель f(M | Y_obs, ψ) не зависит от Y_mis и выносится за интеграл; оставшийся интеграл – маргинальная плотность f(Y_obs | θ), снова формула (1). Затем та же плотность как функция параметров при наблюдаемых (Y_obs, M) – правдоподобие: L(θ, ψ; Y_obs, M) = L(ψ; Y_obs, M) L(θ; Y_obs), где L(ψ; Y_obs, M) = f(M | Y_obs, ψ) и L(θ; Y_obs) = f(Y_obs | θ) – те же множители как функции параметров. Частный случай MCAR: f(M | Y_obs, Y_mis, ψ) = f(M | ψ), и f(Y_obs, M | θ, ψ) = f(M | ψ) f(Y_obs | θ). Структура вывода – по лекции V. Inácio (University of Edinburgh), Incomplete Data Analysis, «Maximum likelihood for missing data: part 1», слайды 6–7. Если параметры θ и ψ разделимы, для максимизации по θ можно использовать правдоподобие L(θ; Y_obs) = f(Y_obs | θ) = ∫ f(Y_obs, Y_mis | θ) dY_mis; у Little и Rubin (2019, Theorem 6.1A, с. 117) оно обозначено L_ign(θ | ỹ₍₀₎). Игнорируем механизм пропусков при выводе о θ – при выполнении условий; саму проблему неполных данных игнорировать нельзя. Разделимость (distinctness) θ ⊥⊥ ψ – variation independence по Dawid (у него θ ⊥⊥<em>v ψ; здесь индекс опущен, это не стохастическая независимость): совместное пространство параметров – декартово произведение, Ω</em>{θ,ψ} = Ω_θ × Ω_ψ. Знание θ не ограничивает ψ, и наоборот. То же свойство у Dawid и Lauritzen (1993) обозначается θ ‡ ψ. MAR позволяет вынести множитель из интеграла, разделимость позволяет оптимизировать блоки параметров раздельно. Для интеграла по реализованным пропускам достаточно соответствующего realized MAR; свойства повторных выборок требуют более сильной формулировки и регулярности. Для байесовской игнорируемости также требуется независимость априорных распределений θ и ψ. Rubin (1976), Inference and missing data.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ignorability" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2469,19 +1856,6 @@ MNAR</th>
 </div>
 </div>
 </div>
-<aside class="notes">
-<p>Разделимость означает, что допустимые пары (θ, ψ) образуют декартово произведение допустимых значений θ и допустимых значений ψ: знание параметра данных не ограничивает параметр механизма, и наоборот (Little и Rubin 2019, Theorem 6.1A, с. 117). Слева весь квадрат – разделимы. В середине θ = ψ: допустима только диагональ, значение одного параметра однозначно задает другой. Справа ψ ≤ θ: допустим нижний треугольник; при θ = 0.2 ψ не может быть больше 0.2 – множество не является произведением, параметры неразделимы. Обозначение θ ⊥⊥ ψ – variation independence (у Dawid 2001 – θ ⊥⊥_v ψ, индекс здесь опущен); у Dawid и Lauritzen (1993) – θ ‡ ψ. Это не стохастическая независимость: на слайде формул независимость случайных величин обозначена одинарным ⊥.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="distinctness-example" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2531,19 +1905,6 @@ MNAR</th>
 </div>
 </div>
 </div></div>
-<aside class="notes">
-<p>Контрпример к разделимости: механизм MCAR, но вероятность пропуска ψ равна тому же θ. Совместное правдоподобие наблюдаемых данных пропорционально θ^(s + n − n_obs) (1 − θ)^(2 n_obs − s): сам факт пропуска несет информацию о θ. Оценка только по Y_obs (θ̂_obs, она же оценка по полным случаям) остается несмещенной при n_obs &gt; 0, но отбрасывает эту информацию и менее эффективна: ее SD больше, чем у θ̂_joint. n = 100, θ = 0.30, 3000 репликаций, seed 20261152; числа получены расчетом R. В таблице Ê(θ̂) – среднее оценок по репликациям, σ̂(θ̂) – их SD; MCSE среднего: 0.0010 и 0.0006. Тонкая черная вертикальная линия на рисунке – истинное θ = 0.3. Y ⊥ M – стохастическая независимость (одинарный знак); разделимость обозначена двойным ⊥⊥. Плотности – сглаженная визуализация дискретных оценок; случаев n_obs = 0 нет. Это конкретный контрпример, а не теорема о том, что неразделимость всегда влияет только на эффективность.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ml-bvn-canonical" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2555,19 +1916,6 @@ MNAR</th>
 \underbrace{\prod_{i:\,M^{(i)}_{\text{САД}}=1}f\bigl(x^{(i)}\mid\mu_{\text{ИМТ}},\sigma^2_{\text{ИМТ}}\bigr)}_{n-n_{\mathrm{obs}}=351\ \text{строк только с ИМТ}}\]</span></p>
 <p><span class="eq-ref">(1, 3)</span></p>
 </div>
-<aside class="notes">
-<p>x⁽ⁱ⁾ – ИМТ, y⁽ⁱ⁾ – САД; пропуски только в САД, механизм MAR (сквозная выборка). Вклад наблюдений в правдоподобие различен: полная пара дает двумерную плотность, строка с пропущенным САД – только маргинальную плотность ИМТ (интеграл двумерной плотности по пропущенному САД). Строки без САД не отбрасываются: они несут информацию о μ_ИМТ и σ²_ИМТ, а через корреляцию – и о параметрах САД. В моментной параметризации (μ, Σ) параметры входят в оба множителя, и максимум ищут численно или EM-алгоритмом. Следующий слайд показывает, что в регрессионной параметризации правдоподобие распадается на независимые блоки с явным решением. Anderson (1957), Maximum likelihood estimates for a multivariate normal distribution when some observations are missing.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ml-bvn-regression" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2593,19 +1941,6 @@ f\bigl(y\mid x,\beta_0,\beta_1,\sigma^2_{\text{САД}\mid\text{ИМТ}}\bigr),\
 =\bar y_{\mathrm{obs}}+\widehat\beta_1\bigl(\bar x_{\mathrm{all}}-\bar x_{\mathrm{obs}}\bigr)\]</span></p>
 <p><span class="eq-ref">(7)</span></p>
 </div>
-<aside class="notes">
-<p>Совместную модель записываем как f(x) f(y | x). μ̂_ИМТ и σ̂²_ИМТ оцениваются по всем пациентам (ИМТ наблюдается у всех); β₀, β₁ – параметры субстантивной модели. Параметры θ = (μ_ИМТ, σ²_ИМТ, β₀, β₁, σ²_САД|ИМТ) взаимно однозначно связаны с моментными (μ, Σ): μ_САД = β₀ + β₁ μ_ИМТ, σ²_САД = β₁² σ²_ИМТ + σ²_САД|ИМТ, σ_ИМТ,САД = β₁ σ²_ИМТ, ρ = β₁ σ_ИМТ / σ_САД; по инвариантности ММП моментные оценки получаются подстановкой. Правдоподобие распадается на два блока с разделимыми параметрами, и каждый максимизируется отдельно в явном виде. Информация об ИМТ в неполных строках помогает оценивать маргинальное распределение САД. Прямую E(САД | ИМТ) ММП не улучшает за счет строк, в которых нет САД: этот блок уже оценен по CC. Улучшение относится к другим параметрам совместной модели. Вспомогательных переменных здесь нет. При MNAR применение этого же игнорирующего правдоподобия не обосновано. Разделимость этих блоков – свойство выбранной нормальной модели, а не любых моделей. ММП-дисперсии имеют делители n и n_obs. θ здесь – параметры модели данных в регрессионной параметризации, как на слайде «Параметризации двумерного нормального распределения»; параметры пропусков – ψ.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ml-bvn-regression2" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -2636,19 +1971,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 =\bar y_{\mathrm{obs}}+\widehat\beta_1\bigl(\bar x_{\mathrm{all}}-\bar x_{\mathrm{obs}}\bigr)\]</span></p>
 <p><span class="eq-ref">(7)</span></p>
 </div>
-<aside class="notes">
-<p>x⁽ⁱ⁾ – ИМТ, y⁽ⁱ⁾ – САД; пропуски только в САД, MAR по ИМТ. Здесь совместное распределение записано через маргинальное распределение САД и условное распределение ИМТ при САД (альтернативная регрессионная параметризация – вторая со слайда «Параметризации двумерного нормального распределения», где коэффициенты обозначены γ₀, γ₁; здесь они записаны как β₀, β₁, параметры β₀, β₁, σ²_ИМТ|САД). Маргинальное среднее САД – сам параметр модели. Полные пары дают произведение двух плотностей; строка с пропущенным САД дает интеграл по неизвестному САД, то есть маргинальную плотность ИМТ, которая зависит сразу от μ_САД, σ²_САД и β₀, β₁. Поэтому строки без САД не отбрасываются: через их ИМТ они влияют на оценку μ_САД. Блоки не разделяются, и явного решения в этой параметризации нет: оценки можно найти численной оптимизацией или EM-алгоритмом. Но по инвариантности ММП оценки совпадают с пересчитанными из параметризации f(x) f(y | x): μ̂_САД = β̂₀ + β̂₁ μ̂_ИМТ. В этой формуле β̂₀, β̂₁ – коэффициенты E(САД | ИМТ) с предыдущего слайда, а не коэффициенты E(ИМТ | САД) из формул выше: обозначения совпадают по решению автора. Так как ȳ_obs = β̂₀ + β̂₁ x̄_obs (свойство МНК), μ̂_САД = ȳ_obs + β̂₁ (x̄_all − x̄_obs): среднее полных случаев поправляется на разницу средних ИМТ во всей выборке и среди полных пар. При MAR по ИМТ полные пары смещены по ИМТ, но зависимость САД от ИМТ среди них та же, поэтому поправка убирает смещение CC. В нашей MAR-выборке x̄_all = 26.92, x̄_obs = 25.24, ȳ_obs = 131.19, μ̂_САД = 135.01.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ml-method" class="slide level2 compact">
 <h2>Maximum likelihood estimation</h2>
@@ -2719,19 +2041,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>Оценки ММП для двумерной нормальной модели по наблюдаемым данным той же MAR-выборки. Пропуски не заполняются: на рисунке синие точки – наблюдаемые пары, красные крестики – скрытые значения (только для иллюстрации); толстые синие линии и точка – оценки ММП (по наблюдаемым данным), тонкие черные – истина. Факторизация f(ИМТ) f(САД | ИМТ) позволяет использовать все 1000 значений ИМТ; регрессия E(САД | ИМТ) совпадает с оценкой по полным случаям, а среднее и SD САД, корреляция и обратная регрессия поправлены. Теория ММП будет разобрана перед этим слайдом. Жирным в таблице выделены оценки, смещенные при этом механизме и методе: по 3000 репликациям Monte Carlo |смещение| больше 10 MCSE (data/simulation-summary.csv).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 
 
@@ -2752,31 +2061,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 </div>
 </div>
 </div>
-<aside class="notes">
-<p>Данные интерактива. Отдельная выборка n = 1000 (как в сквозном примере, но свой генеративный процесс; данные примера не используются) с параметрами DGP сквозного примера: μ_ИМТ = 27, σ_ИМТ = 4, μ_САД = 135, σ_САД = 15; ρ задается ползунком. Генератор mulberry32 в JavaScript, seed 20261127; случайные числа общие для всех настроек, поэтому картинка меняется плавно. Пропуски только в САД, MAR: logit Pr(M⁽ⁱ⁾_САД = 1 | Y⁽ⁱ⁾_ИМТ) = ψ₀ + ψ₁ × (Y⁽ⁱ⁾_ИМТ − μ_ИМТ) / σ_ИМТ; на экране вместо ψ₀ и ψ₁ стоят их значения. ψ₁ задается ползунком, ψ₀ подбирается так, чтобы средняя вероятность пропуска по выборке была 37.5% – это маргинальная вероятность Pr(M⁽ⁱ⁾_САД = 1) под формулой. При ψ₁ = 1.8 ψ₀ = −0.89: вероятность пропуска 6.4% при ИМТ = μ − σ и 71.3% при ИМТ = μ + σ. Полных пар 625, строк без САД 375. Третий ползунок («Добавлено строк без САД») добавляет к полным случаям первые k строк только с ИМТ; кнопка ▶ добавляет их постепенно.</p>
-<p>Оценка ММП – по факторизации f(x, y) = f(x) f(y | x): среднее и дисперсия ИМТ – по всем включенным строкам, регрессия САД на ИМТ – по полным парам; μ̂_САД = ȳ_CC + β̂₁ (x̄_вкл − x̄_CC). Все дисперсии – с делителем n.</p>
-<p>Статистика отношения правдоподобий как функция значения c параметра (μ_САД или σ_САД): −2 log Λ(c) = 2 [log L(θ̂_ML; Y_obs) − log L_p(c)], где L_p(c) = max L(θ; Y_obs) при μ_САД = c (максимум по остальным четырем параметрам) – профильное правдоподобие, а Λ(c) = L_p(c) / L(θ̂_ML; Y_obs) – относительное профильное правдоподобие. Всегда −2 log Λ(c) ≥ 0; ноль – в оценке ММП. Чем больше значение, тем хуже модель с параметром, закрепленным на c, объясняет все наблюдаемые данные. Над графиком профиля – значение при c, равном оценке complete case: −2 log Λ(μ̂_CC) и −2 log Λ(σ̂_CC).</p>
-<p>На экране – обозначения всей презентации. Синие точки – полные пары; красные засечки внизу – ИМТ строк без САД (яркие – добавленные, бледные – еще нет). 95%-е эллипсы: тонкая черная линия – complete data (все данные до пропусков, известны только в симуляции), синий штрих – complete case, толстая синяя – ММП с добавленными строками. Точки средних: черная – complete data, синее кольцо – complete case, синий круг – ММП. Справа от рисунка – три нормальные плотности САД. Справа – два раздела, μ_САД и σ_САД: оценки μ̂_ML, μ̂_CC, μ̂_CD (σ̂ – так же), под ними профиль: по вертикали −2 log Λ(μ_САД) (или −2 log Λ(σ_САД)), кривая – профиль при текущей доле строк, ее минимум 0 – в оценке ММП (синий круг); синий вертикальный штрих и толстый отрезок – оценка complete case и высота кривой в этой точке (значение над графиком); черный вертикальный пунктир – complete data. Значения c, где кривая ниже 3.84, образуют приближенный 95%-й доверительный интервал по профильному правдоподобию. Внизу – −2 log Λ(μ̂_CC) и −2 log Λ(σ̂_CC) в зависимости от доли добавленных строк.</p>
-<ol type="1">
-<li>Доля 0%. Оценка ММП совпадает с оценкой complete case: пока мы не используем наблюдения без САД, это один и тот же анализ.</li>
-<li>Кнопка ▶. Среднее ИМТ уходит вправо, центр эллипса скользит вдоль регрессионной прямой, среднее САД растет от 131.7 к 135.6 при 135.7 по всем данным. Сдвиг среднего САД равен наклону, умноженному на сдвиг среднего ИМТ.</li>
-<li>Панели профиля. Кривая – цена, которую модель платит за каждое значение параметра. Отрезок на оценке complete case растет: при всех добавленных строках −2 log Λ(μ̂_CC) = 42.0 и −2 log Λ(σ̂_CC) = 3.7.</li>
-<li>ρ → 0. Пропуски по-прежнему зависят от ИМТ, но ИМТ ничего не говорит о САД: статистика около нуля.</li>
-<li>Вернуть ρ = 0.6, ψ₁ → 0. Теперь пропуски случайны (MCAR): добавленные ИМТ не отличаются от ИМТ полных случаев, статистика около нуля.</li>
-<li>ρ → 0.9. Растет и статистика для стандартного отклонения (32.8): у полных случаев урезан диапазон ИМТ, а значит и разброс САД.</li>
-<li>Оговорки. Статистику можно сравнивать с 3.84 (95%-й квантиль χ² с одной степенью свободы) лишь как с ориентиром: закрепляемое значение оценено по тем же данным; линию на графиках не показываем. Эллипс complete data доступен только в симуляции. При больших ψ₁ оценка ММП опирается на продолжение прямой туда, где полных случаев почти нет.</li>
-</ol>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="uncertainty-mcar" class="slide level2 comparison">
 <h2>95% ДИ, MCAR</h2>
@@ -2869,19 +2153,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 </tr>
 </tbody>
 </table>
-<aside class="notes">
-<p>Monte Carlo: 3000 репликаций, n = 1000, seed 20261153, те же DGP и механизмы, что в сквозном примере (data/simulation-intervals.csv). В каждой ячейке – доля интервалов, накрывших истинное значение (покрытие, %), и средняя ширина 95% ДИ. Номинальное покрытие 95%; MCSE покрытия около 0.4 процентного пункта при покрытии около 95% (sqrt(p(1 − p)/3000)), при нуле накрытий односторонняя 95% верхняя граница около 0.1%. Интервалы для полных данных (CD), полных случаев (CC) и одиночных импутаций (MI, RI, SRI) – обычные интервалы анализа «как будто данные полные»: t для среднего (df = n − 1) и наклонов (df = n − 2), z-преобразование Фишера для корреляции; после импутации n = 1000. Для ММП – интервалы Вальда по наблюдаемой информации (численный гессиан наблюдаемого правдоподобия, дельта-метод; корреляция – на шкале atanh). θ̂_CD – опорная строка (полные данные до удаления значений). Бледным текстом даны покрытие и ширина для смещенных пар «метод – параметр»: |смещение| больше 10 MCSE по 3000 репликациям (data/simulation-summary.csv), как жирные оценки в таблицах θ̂. Здесь смещены импутация средним (ρ_XY, β_САД|ИМТ) и регрессионная импутация (ρ_XY, β_ИМТ|САД). Низкое покрытие SRI вызвано не смещением, а заниженной стандартной ошибкой, поэтому SRI не бледнеет. Покрытие ниже номинального после одиночной импутации означает, что обычный анализ не учитывает неопределенность заполнения; ширина при этом может быть даже меньше, чем у полных данных.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="uncertainty-mar" class="slide level2 comparison">
 <h2>95% ДИ, MAR</h2>
@@ -2974,19 +2245,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 </tr>
 </tbody>
 </table>
-<aside class="notes">
-<p>Те же 3000 репликаций, механизм MAR (пропуск САД зависит от ИМТ). При MAR провал покрытия среднего и корреляции по полным случаям вызван смещением, а не только шириной интервала; для E(САД | ИМТ) полные случаи остаются корректными. ММП дает покрытие, близкое к номинальному, для всех четырех параметров. Бледные ячейки – смещенные пары «метод – параметр» (|смещение| больше 10 MCSE): CC – μ_САД, ρ_XY, β_ИМТ|САД; импутация средним – все четыре параметра; регрессионная импутация – ρ_XY, β_ИМТ|САД. Каждая репликация заново порождает полные данные, маски и шум импутации; методы сравниваются на общих данных внутри репликации. Покрытие считается относительно истинного параметра, а не оценки по полным данным.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="rubin-quote" class="slide level2 rubin-quote-slide">
 <h2>Single imputation</h2>
@@ -2998,19 +2256,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 <p>Donald B. Rubin</p>
 </div>
 </div>
-<aside class="notes">
-<p>Перевод: Подставить одно значение вместо пропущенного в общем случае не может быть правильным, потому что мы не знаем с уверенностью, какое значение подставить (если бы знали, оно не было бы пропущено). Цитата – эпиграф главы 2 «Multiple imputation» книги ван Бурена: van Buuren S. Flexible Imputation of Missing Data, 2nd ed.&nbsp;CRC Press, 2018 (онлайн-версия https://stefvanbuuren.name/fimd/ch-mi.html, проверено 2026-11-26); первоисточник Рубина в книге не указан, поэтому цитируем по ван Бурену. Слайд подводит итог таблицам 95% ДИ: одиночная импутация, даже стохастическая, не отражает неопределенность импутации, и покрытие интервалов ниже номинального. Ответ Рубина – множественная импутация. Сначала – пример с общим паттерном пропусков: на нем видно, почему ММП трудно применять на практике. Затем – множественная импутация как исправление одиночной: выбирать из распределения не только значения, но и параметры модели импутации и повторить импутацию m раз.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="general-dgp" class="slide level2 compact left-math">
 <h2>General missingness pattern</h2>
@@ -3036,19 +2281,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 </svg>
 </div></div>
 </div>
-<aside class="notes">
-<p>DGP: ИМТ и САД – те же 1000 пар сквозного примера (те же z1, z2, seed 20261124); возраст A = 50 + 12 (0.2 z1 + 0.475 z2 + √0.734375 z3) с новым независимым z3 (seed 20261158), так что A ~ N(50, 12²), cor(A, ИМТ) = 0.2, cor(A, САД) = 0.5. Маски (seed 20261159) зависят только от возраста и при данном возрасте генерируются независимо: САД чаще пропущено у молодых (реже приходят на измерение давления), ИМТ – у пожилых (чаще не записаны рост и вес). Коэффициенты заданы заранее, без подбора под выборку; ожидаемые доли пропусков около 38% (САД) и 27% (ИМТ). Паттерн общий: есть и строки только с ИМТ, и строки только с САД, поэтому ни при каком порядке переменных он не становится монотонным (ср. слайд «Паттерны пропущенных значений»). Справа – четыре типа строк, высота полосы пропорциональна числу строк. Механизм: относительно тройки (ИМТ, САД, возраст) – MAR (пропуски зависят только от наблюдаемого возраста); относительно пары (ИМТ, САД) – MNAR: возраст связан с САД и при данном ИМТ (частная корреляция 0.485). Истинные значения, выведенные из параметров: E(САД | ИМТ, A) = 57.53 + 1.953 × ИМТ + 0.495 × A, σ(САД | ИМТ, A) = 10.50; E(A | ИМТ) = 33.8 + 0.6 × ИМТ. Цели анализа прежние: μ_САД = 135, E(САД | ИМТ) = 74.25 + 2.25 × ИМТ.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="general-scatter" class="slide level2 compact">
 <h2>General missingness pattern</h2>
@@ -3063,19 +2295,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 </div>
 </div>
 </div>
-<aside class="notes">
-<p>Те же данные, что на предыдущем слайде, по парам переменных: ИМТ–САД, возраст–ИМТ, возраст–САД. Возраст отложен по оси X, потому что от него зависят пропуски. Синие точки – строки, где наблюдаются обе переменные пары; красные крестики – скрытые значения строк, где пропущена хотя бы одна из двух. Rug по осям: синие риски – наблюдаемые значения переменной, красные – пропуски на месте скрытых значений. Возраст наблюдается у всех, его риски синие. Возраст–САД: красные крестики сосредоточены слева – САД чаще пропущено у молодых (средний возраст 42.7 лет против 54.6 при наблюдаемом САД). САД растет с возрастом, поэтому пропущенные значения САД в среднем ниже наблюдаемых: 131.1 против 138.0 мм рт. ст. Возраст–ИМТ: ИМТ чаще пропущен у пожилых (59.5 лет против 46.5). Связь ИМТ с возрастом слабее, поэтому сдвиг меньше: пропущенные значения ИМТ в среднем 27.3 против 26.8 кг/м² у наблюдаемых. ИМТ–САД: полных пар только 396 из 1000 – строка выпадает из полных пар при пропуске любой из двух переменных.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="aux-variable" class="slide level2 compact">
 <h2>Auxiliary variables</h2>
@@ -3131,19 +2350,6 @@ f\bigl(x^{(i)}\mid\beta_0+\beta_1\mu_{\text{САД}},\;\beta_1^2\sigma^2_{\text{
 <div class="fragment">
 <p>Путь <span class="math inline">\(M\leftarrow A\rightarrow Y\)</span> открыт, пока возраст не учтен; при стратификации по возрасту он закрыт: <span class="math inline">\(M\perp Y\mid X, A\)</span>.</p>
 </div>
-<aside class="notes">
-<p>Узлы как на слайде m-graphs: X – ИМТ, Y – САД (неполная переменная, красная), Y* – наблюдаемый заменитель САД, M – индикатор пропуска САД, A – возраст. Над стрелкой X → Y для примера отмечен интересующий нас параметр – угловой коэффициент β_САД|ИМТ регрессии E(САД | ИМТ). Стрелки A → Y и A → X отражают связь возраста с САД и ИМТ, A → M – зависимость пропусков САД от возраста. Слева модель включает только ИМТ и САД: возраст в ней не учитывается (пунктирный узел). Путь M ← A → Y не перекрыт условием на X, поэтому M и Y зависимы и при данном ИМТ – относительно пары (ИМТ, САД) механизм MNAR. Справа возраст включен в модель (наблюдаемый синий узел): при условии на X и A путь перекрыт, M ⊥ Y | X, A – механизм MAR. В графе MAR узел A – синий квадрат вместо круга: так на DAG обозначают переменную, на которую обусловливаем (по которой стратифицируем). Упрощение: в нашем примере пропуски есть и в ИМТ (индикатор M_ИМТ тоже зависит только от возраста, A → M_ИМТ); на графе показан только индикатор пропуска САД. Стратегия включать в модель пропусков вспомогательные переменные – inclusive strategy (Collins, Schafer, Kam 2001; Enders 2022, с. 19; Carpenter et al.&nbsp;2023, с. 65). Вспомогательная переменная полезна, если она связана с пропусками или с неполными переменными; лучше всего – если с тем и другим.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="general-likelihood" class="slide level2 compact left-math">
 <h2>Maximum likelihood estimation</h2>
@@ -3166,19 +2372,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 <div class="fragment with-ref">
 <p><span class="math display">\[\widehat\beta_{\text{САД}\mid\text{ИМТ}}=\frac{\widehat\sigma_{\text{ИМТ},\text{САД}}}{\widehat\sigma^2_{\text{ИМТ}}}=2.290\quad\text{– пересчет из }(\widehat{\boldsymbol\mu},\widehat\Sigma)\text{ по инвариантности}\]</span></p>
 </div>
-<aside class="notes">
-<p>x⁽ⁱ⁾ – ИМТ, y⁽ⁱ⁾ – САД, a⁽ⁱ⁾ – возраст. Продолжение слайдов с двумерным нормальным: каждая строка вносит маргинальную плотность своих наблюдаемых переменных – интеграл совместной плотности по пропущенным (формула (1)); произведение по независимым строкам – формула (3). Строки, где пропущены и ИМТ, и САД, вносят только плотность возраста. В регрессионной параметризации f(x) f(y | x) при пропусках только в САД правдоподобие распадалось на независимые блоки (слайд с регрессионной параметризацией). Здесь так не получается: например, в факторизации f(a) f(x | a) f(y | x, a) строки без ИМТ вносят f(a) ∫ f(x | a) f(y | x, a) dx = f(a) f(y | a), а это выражение зависит от параметров обоих условных распределений. При любом порядке переменных общий паттерн оставляет параметры в общих множителях, поэтому явного решения нет, и максимум ищут численно. Возраст нужен, чтобы MAR было правдоподобным, поэтому он входит в совместную модель. Модель анализа САД ~ ИМТ напрямую не оценивается: β̂_САД|ИМТ получают из оценок совместной модели по инвариантности ММП. Через коэффициенты E(САД | ИМТ, A) = γ₀ + γ₁ ИМТ + γ₂ A и E(A | ИМТ) = b₀ + b₁ ИМТ: β₁ = γ₁ + γ₂ b₁ (истинные значения 1.953 + 0.495 × 0.6 = 2.25). При p неполных переменных типов строк может быть до 2^p.&nbsp;В нормальной модели каждый интеграл берется в явном виде (маргинальная нормальная плотность); например, в логистической регрессии с пропущенной непрерывной ковариатой – уже нет. Для обобщенных линейных моделей и модели Кокса нет и простого пересчета параметров модели анализа из совместной модели (неколлапсируемость).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="general-estimates" class="slide level2 compact">
 <h2>Maximum likelihood estimation</h2>
@@ -3249,19 +2442,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </tbody>
 </table>
 </div></div>
-<aside class="notes">
-<p>Одна выборка с общим паттерном (seed масок 20261159). Слева: синие точки – полные пары; красные маркеры – скрытые значения (известны только в симуляции): × – нет САД, + – нет ИМТ, ромб – нет обоих; rug – синие наблюдаемые и красные пропущенные значения; тонкие черные прямые – истинные регрессии. θ̂_ML – ММП двумерной нормальной модели (ИМТ, САД); θ̂_ML+A – ММП трехмерной модели с возрастом. Обе оценки ММП получены численной максимизацией наблюдаемого правдоподобия (сходимость проверена: градиент в найденной точке близок к нулю, tests/validate_mi.R). ММП с возрастом – эталон для множественной импутации. ММП без возраста смещен: для пары (ИМТ, САД) допущение MAR не выполнено. Жирным выделены смещенные оценки: |смещение| больше 10 MCSE по 3000 репликациям (data/mi-general-summary.csv, seed 20261165).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ml-limitations" class="slide level2 compact">
 <h2>Maximum likelihood estimation</h2>
@@ -3281,19 +2461,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 <li class="fragment">Вспомогательные переменные расширяют совместную модель; параметры модели анализа получают пересчетом.</li>
 <li class="fragment"><code>lm()</code>, <code>glm()</code>, <code>coxph()</code> по умолчанию удаляют неполные строки; готовые реализации есть для отдельных классов моделей.</li>
 </ul>
-<aside class="notes">
-<p>Первый раздел – итог теории ММП (слайды Maximum likelihood estimation): игнорируемость механизма при MAR и разделимости, использование всех наблюдаемых значений, асимптотическая эффективность при верной модели. Поэтому ММП служит эталоном, с которым сравнивается множественная импутация. Второй раздел – сложности реализации, их иллюстрирует пример с общим паттерном: правдоподобие с четырьмя типами строк, численная максимизация, возраст в совместной модели, пересчет β̂_САД|ИМТ по инвариантности. ММП не ограничен многомерной нормальностью: это удобная рабочая модель, а не определение метода. В lavaan есть FIML (полная информация ММП) для моделей структурных уравнений, https://lavaan.ugent.be/tutorial/est.html. Для повторных измерений исхода смешанные модели используют неполные траектории при соответствующем MAR; неполные ковариаты требуют отдельной работы. Поведение функций при неполных строках зависит от na.action и настроек. Стандартные ошибки ММП требуют отдельного расчета: наблюдаемая информация (гессиан) или бутстреп.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="si-to-mi" class="slide level2 compact">
 <h2>From single to multiple imputation</h2>
@@ -3333,19 +2500,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </tbody>
 </table>
 </div>
-<aside class="notes">
-<p>Пример: MAR-выборка сквозного примера, пропуски только в САД; модель импутации – регрессия САД на ИМТ по полным парам. Что случайно в каждом методе. Regression imputation подставляет условное ожидание E(Y_mis | Y_obs) при θ = θ̂ вместо интегрирования по пропущенным значениям. Stochastic regression imputation делает одну выборку из f(Y_mis | Y_obs, θ̂): параметры считаются известными и равными оценкам. Multiple imputation сначала выбирает параметры из их апостериорного распределения, затем значения: так учитывается и неопределенность оценки θ – интегрирование идет и по параметрам. Формулы – выборка из апостериорного распределения нормальной линейной регрессии при неинформативном априорном распределении: σ̇² через χ² с n_obs − 2 степенями свободы, затем β̇ из нормального распределения с ковариацией σ̇² (XᵀX)⁻¹, затем остаток. В пакете mice это метод norm (van Buuren 2018, Algorithm 3.1; в книге к XᵀX добавляется малая ridge-поправка κ, в mice 3.19.0 – только если матрицу не удалось обратить). Названия методов у ван Бурена (2018, §3.2.1): Predict, Predict + noise, Bayesian multiple imputation; на слайде третий метод назван Multiple imputation. Proper imputation – термин Рубина (1987): по повторениям механизма пропусков объединенная оценка в среднем равна оценке по полным данным, а дисперсия между импутированными наборами данных Ḋ_ℓ правильно отражает добавочную неопределенность (van Buuren 2018, §2.3.3; Carpenter et al.&nbsp;2023, §2.8.1, с. 64). На практике для этого импутация должна учитывать и случайный шум, и неопределенность параметров; методы, не передающие неопределенность оценки θ, Рубин называет improper (Little, Rubin 2019, с. 239). X⁽ⁱ⁾ – ИМТ, как на слайде DGP. Обозначения с точкой – как у ван Бурена (2018, таблица символов, §3.2.1, Algorithm 3.1): ẏ⁽ⁱ⁾ – импутированное значение, β̇, σ̇², ġ, ε̇⁽ⁱ⁾ – выборки из распределений; крышка – оценки (β̂, σ̂²). В заметках к слайдам одиночной импутации импутированное значение обозначено Ỹ⁽ⁱ⁾. Вывод (прежде – на экране): импутацию повторяют m раз, ℓ = 1, …, m, – разброс между Ḋ_ℓ делает неопределенность импутации измеримой. Повторять импутацию с фиксированными β̂ и σ̂²_САД|ИМТ недостаточно: наборы Ḋ_ℓ не отразят неопределенность оценок β и σ².</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mi-bridge" class="slide level2 compact">
 <h2>Multiple imputation</h2>
@@ -3390,19 +2544,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </div>
 </div>
 </div></div>
-<aside class="notes">
-<p>Три шага множественной импутации: Impute – Analyze – Pool. Пропуски неполной таблицы импутируются m раз – получаются импутированные наборы данных Ḋ_ℓ, ℓ = 1, …, m (точка, как у ẏ⁽ⁱ⁾, – обозначение импутированного); наблюдаемые значения во всех Ḋ_ℓ одни и те же, различаются только импутированные значения (на схеме синие ячейки – наблюдаемые значения, красные – пропуски и импутированные значения). Модель анализа применяется к каждому Ḋ_ℓ без изменений, как к полным данным. Оценки объединяются по правилам Рубина; формулы – на слайдах Rubin’s rules в конце блока. Код на слайде не выполняется при сборке: d – таблица со столбцами BMI и SBP; mice::pool() объединяет оценки и выводит, в частности, ubar (W), b (B), t (полная дисперсия T, не t-статистика), riv (r), lambda (λ), fmi и df (обозначения – на слайдах Rubin’s rules). maxit – число итераций MICE (слайд «Алгоритм MICE»); при одной неполной переменной достаточно одной итерации, в примере с общим паттерном (d со столбцами BMI, SBP и AGE) – 10. По умолчанию mice использует m = 5, maxit = 5 и для числовых переменных метод pmm (predictive mean matching); здесь выбран norm, потому что он соответствует нормальной модели блока ММП. Расчеты курса выполнены собственной реализацией того же алгоритма в base R (mice_norm() в r/mi.R); сверка с mice(method = “norm”) – в tests/validate_mi.R. MI – более общий подход, чем повторение нормальной линейной регрессии: модель импутации выбирается по типу переменной. Rubin (1987), van Buuren (2018).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mi-approaches" class="slide level2 compact">
 <h2>Multiple imputation</h2>
@@ -3419,19 +2560,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 <li class="fragment">MICE – <em>multivariate</em> imputation by chained equations.</li>
 <li class="fragment">Гибкий метод, но нет гарантии, что условные модели задают совместное распределение (compatibility).</li>
 </ul>
-<aside class="notes">
-<p>Joint modelling: задается совместное распределение всех неполных переменных (чаще всего многомерное нормальное), и импутации – выборка из условного распределения пропущенных при наблюдаемых, f(Y_mis | Y_obs, θ̇), где θ̇ – выборка параметров из апостериорного распределения f(θ | Y_obs) (proper imputation; точка – выборка, как σ̇², β̇), – алгоритм data augmentation (Schafer 1997; van Buuren 2018, §4.4, Algorithm 4.2; Carpenter et al.&nbsp;2023, §3.2, с. 85–90). Подход опирается на одну явную модель, но для бинарных, категориальных и непрерывных переменных вместе такую модель задать трудно. Fully conditional specification: для каждой неполной переменной Y_j задается условная модель при всех остальных переменных Y_{−j} – линейная, логистическая и т. д.; переменные импутируются последовательно, и итерации повторяются. Другие названия FCS – chained equations, sequential regressions; MICE (multivariate imputation by chained equations) – алгоритм и пакет R, реализующие FCS (van Buuren 2018, §4.5; van Buuren, Groothuis-Oudshoorn 2011; Carpenter et al. 2023, §3.3, с. 90–92; Enders 2022, §7.3–7.4, с. 263–276). Условные модели могут оказаться несовместимыми – не соответствовать ни одному совместному распределению; в симуляциях последствия обычно невелики, но теоретически подход обоснован слабее (van Buuren 2018, §4.5.3). Если все условные модели – нормальные линейные регрессии на все остальные переменные, FCS при подходящих априорных распределениях дает импутации из того же предсказательного распределения, что JM на основе многомерного нормального (Hughes et al.&nbsp;2014). Обозначения: в таблицах курса индекс MI занят mean imputation, поэтому оценки множественной импутации обозначаем по подходу – θ̂_FCS (решение 2026-12-11, D105). Прежде – на экране: при одной неполной переменной подходы совпадают. Дальше – FCS (пакет mice); оценки обозначаем θ̂_FCS.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mi-simple" class="slide level2 compact">
 <h2>Multiple imputation</h2>
@@ -3546,19 +2674,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </tbody>
 </table>
 </div>
-<aside class="notes">
-<p>Одна выборка: MAR-выборка сквозного примера, θ̂_ML – явное решение ММП (как на слайде Maximum likelihood estimation), θ̂_FCS – множественная импутация norm, m = 20, seed 20261160. Точечные оценки θ̂_FCS – средние по Ḋ_ℓ, ℓ = 1, …, m; корреляция усреднена на шкале z Фишера, SD – простым средним. Жирным выделены смещенные оценки: |смещение| больше 10 MCSE по 3000 репликациям (data/mi-simple-summary.csv). Верхняя таблица – оценки по одной выборке: оценки FCS и ММП близки; нижняя – свойства интервалов. Нижняя таблица – 95% ДИ по Monte Carlo на MAR-выборке (прежде – отдельный экран с подзаголовком «MAR-выборка: 95% ДИ по Monte Carlo»). Monte Carlo: 3000 репликаций, n = 1000, seed 20261164, тот же DGP и механизм MAR; в каждой репликации заново порождаются данные, маска и шум импутации; методы сравниваются на общих данных (data/mi-simple-intervals.csv). Интервалы: CD и SRI – обычные t-интервалы «как будто данные полные»; ML – интервалы Вальда по наблюдаемой информации; FCS – правила Рубина со степенями свободы Barnard и Rubin (формулы – на слайдах Rubin’s rules в конце блока). MCSE покрытия около 0.4 процентного пункта. Числа SRI и ML могут отличаться от таблицы «95% ДИ, MAR» в пределах MCSE: это другая симуляция. Смещенных пар «метод – параметр» здесь нет, поэтому бледных ячеек нет: низкое покрытие SRI вызвано заниженной стандартной ошибкой, а не смещением. Средняя ширина интервала FCS немного больше, чем у ММП: конечное m и t-распределение. Если результаты совпадают, зачем два метода? Ответ дает пример с общим паттерном (слайды General missingness pattern и Maximum likelihood estimation выше): ММП там трудно реализовать, а множественная импутация, как показано дальше, справляется с ним без вывода правдоподобия. Вывод (прежде – на экране): множественная импутация исправляет покрытие одиночной импутации и дает практически тот же вывод, что ММП.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="two-models" class="slide level2 compact">
 <h2>Two models</h2>
@@ -3577,19 +2692,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 <div class="fragment takeaway">
 <p>Модель импутации включает все переменные субстантивной модели и может включать дополнительные; обратное неверно.</p>
 </div>
-<aside class="notes">
-<p>Substantive model – модель анализа (analysis model): та, что отвечает на вопрос исследования. В ММП вспомогательную переменную приходилось включать в совместную модель, а параметры модели анализа получать пересчетом. При множественной импутации роли разделены: вспомогательные переменные входят только в модель импутации, а модель анализа остается той, которая отвечает на вопрос исследования. Если модель импутации уже модели анализа (например, в ней нет исхода или нужного взаимодействия), импутированные значения не несут соответствующих связей, и оценки этих связей смещаются к нулю. Поэтому модель импутации должна включать все переменные модели анализа, включая исход (van Buuren 2018, §6.3.2, шаг 1; Carpenter et al.&nbsp;2023, §14.1.4, с. 357). Согласованность моделей импутации и анализа обсуждается под названием congeniality (Meng 1994; Carpenter et al.&nbsp;2023, §2.4, с. 48; van Buuren 2018, §4.5.4); это отдельный и более тонкий вопрос, чем выбор переменных.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mice-algorithm" class="slide level2 compact">
 <h2>Алгоритм MICE</h2>
@@ -3655,19 +2757,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </tr>
 </tbody>
 </table>
-<aside class="notes">
-<p>MICE – multivariate imputation by chained equations: алгоритм и пакет R, реализующие FCS. Второй столбец – псевдокод всего процесса; отступы показывают вложенность циклов. Внешний цикл – по ℓ = 1, …, m: m независимых цепочек, каждая дает один импутированный набор Ḋ_ℓ. Шаг 0: начальная импутация случайными наблюдаемыми значениями той же переменной (на экране – «случайные значения») (так делает mice по умолчанию). Шаг 1 – внешний цикл: итерации повторяются maxit раз, чтобы результат не зависел от начальной импутации; обычно хватает 5–20 итераций (van Buuren 2018, §4.5.6). Шаг 2 – внутренний цикл по неполным переменным: следующая неполная переменная использует уже обновленные значения предыдущих. Порядок обхода переменных по умолчанию – слева направо (в mice – visitSequence). Шаги 3–5 для переменной Y_j: регрессия на все остальные переменные Y_{−j} с их текущими импутациями (и единичный столбец) по строкам, где Y_j наблюдается (M_j = 0); выборка σ̇² и β̇ из апостериорного распределения; выборка пропущенных Y_j с остатком, Ẏ_j – Y_j с текущими импутированными значениями, прежние импутации заменяются. Это Multiple imputation со слайда From single to multiple imputation (метод norm). Вывод (прежде – на экране, в нумерации шагов 3–5): шаги 3–5 – Multiple imputation для одной переменной; MICE повторяет знакомый шаг последовательно для каждой неполной переменной. При монотонном паттерне достаточно одной итерации, если переменные обходятся в монотонном порядке и каждая импутируется только по предшествующим (van Buuren 2018, §4.3; в mice – visitSequence = “monotone”, maxit = 1); ср. регрессионную параметризацию ММП при пропусках только в САД. Алгоритм – van Buuren (2018, §4.5.2, Algorithm 4.3); van Buuren и Groothuis-Oudshoorn (2011); начальные значения – выборка с возвращением из наблюдаемых значений (Carpenter et al.&nbsp;2023, с. 91). Шаг 6 (внутри внешнего цикла): каждая из m цепочек начинается со своей случайной начальной импутации и идет независимо; таблица после последней итерации – один импутированный набор данных Ḋ_ℓ. Шаги 7 и 8 – после внешнего цикла, с общей целью «Вывод с учетом пропусков»: шаг 7 – Analyze, шаг 8 – Pool со слайда Multiple imputation (Impute – Analyze – Pool); формулы правил Рубина – на слайдах Rubin’s rules в конце блока. Шаги 6–7 прежде стояли на отдельном экране MICE. В примере две неполные переменные – ИМТ и САД; возраст наблюдается у всех и служит предиктором в обеих регрессиях. На итерации t сначала импутируется ИМТ по регрессии на САД (значения с итерации t − 1) и возраст, затем САД – по регрессии на уже обновленный ИМТ и возраст: Ẏ^[t]_ИМТ ~ f(Y_ИМТ | Ẏ^[t−1]_САД, A), Ẏ^[t]_САД ~ f(Y_САД | Ẏ^[t]_ИМТ, A) (прежде – на экране). Ẏ – переменная с текущими импутированными значениями (точка – как у ван Бурена, 2018, Algorithm 4.3). Номер итерации – в квадратных скобках, как в обозначениях курса; T на слайдах Rubin’s rules – полная дисперсия, поэтому число итераций называем maxit.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="mice-iterations" class="slide level2 compact">
 <h2>MICE</h2>
@@ -3680,19 +2769,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </div>
 </div>
 </div>
-<aside class="notes">
-<p>Пример с общим паттерном, модель импутации с возрастом, метод norm, m = 20 цепочек по 10 итераций, seed 20261163. Сверху – первая цепочка: синие точки – полные пары, красные – строки с импутациями (▲ – импутирован САД, ■ – импутирован ИМТ, ◆ – импутированы оба). После шага 0 импутации – случайные наблюдаемые значения, не связанные с другой переменной: облако красных точек не наклонено. Уже после первой итерации связь восстанавливается: строки без САД смещаются по вертикали, строки без ИМТ – по горизонтали. Снизу – трассы всех m = 20 цепочек (по одной на каждый Ḋ_ℓ): среднее импутированных САД и корреляция ИМТ–САД среди строк с импутациями. Сходимость здесь – к распределению, а не к точке: после нескольких итераций цепочки перемешиваются и колеблются без тренда. В mice такие графики дает plot(imp); четкого критерия сходимости нет (van Buuren 2018, §4.5.6, §6.5.2). Разброс цепочек на последней итерации – источник дисперсии B между Ḋ_ℓ.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="general-mi" class="slide level2 compact">
 <h2>Multiple imputation</h2>
@@ -3767,19 +2843,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </tr>
 </tbody>
 </table>
-<aside class="notes">
-<p>Та же выборка с общим паттерном. θ̂_ML+A – ММП трехмерной модели с возрастом (эталон); θ̂_FCS – MICE с методом norm только по ИМТ и САД (seed 20261161); θ̂_FCS+A – MICE с возрастом в модели импутации (seed 20261162); m = 20, maxit = 10. Модель анализа в обоих случаях – САД ~ ИМТ (и обратная регрессия), без возраста. Точечные оценки – средние по Ḋ_ℓ; корреляция – через z Фишера, SD – простым средним. Жирным выделены смещенные оценки: |смещение| больше 10 MCSE по 3000 репликациям (data/mi-general-summary.csv). FCS+A совпадает с ММП с возрастом с точностью до шума Монте-Карло. FCS без возраста смещена так же, как ММП без возраста: множественная импутация не исправляет неверный набор переменных. Правдоподобие общего паттерна для множественной импутации выводить не понадобилось.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="general-mi-coverage" class="slide level2 compact">
 <h2>Multiple imputation</h2>
@@ -3844,19 +2907,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </tbody>
 </table>
 </div>
-<aside class="notes">
-<p>Пример с общим паттерном: 95% ДИ по Monte Carlo. Monte Carlo: 3000 репликаций, n = 1000, seed 20261165; DGP и маски – как на слайде «General missingness pattern»; в каждой репликации заново порождаются данные, маски и шум импутации, методы сравниваются на общих данных (data/mi-general-intervals.csv). Интервалы: CD и CC – обычные t-интервалы; ML и ML+A – интервалы Вальда по наблюдаемой информации (численный гессиан, дельта-метод); FCS и FCS+A – правила Рубина со степенями свободы Barnard и Rubin, m = 20, maxit = 10. MCSE покрытия около 0.4 процентного пункта. Бледным текстом даны смещенные пары «метод – параметр» (|смещение| больше 10 MCSE, data/mi-general-summary.csv): CC, ML и FCS без возраста – μ_САД и β_САД|ИМТ. Средняя доля дисперсии, связанная с пропусками (λ, слайды Rubin’s rules в конце блока), у FCS+A: μ_САД 0.34, наклон 0.47 (data/mi-general-lambda.csv). У наклона FCS+A есть малое систематическое смещение: −0.0074 при MCSE 0.0024 (у ML+A – −0.0019). Это около 3 MCSE и 0.05 эмпирической SE; покрытие при этом близко к 95%, по правилу 10 MCSE оценка жирным не выделяется.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="pmm" class="slide level2 compact">
 <h2>Predictive mean matching</h2>
@@ -3886,19 +2936,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </div>
 </div>
 </div></div>
-<aside class="notes">
-<p>Predictive mean matching (PMM) – разновидность hot deck: модель импутации нужна только для того, чтобы найти доноров – строки с наблюдаемым значением и близким предсказанием; импутация – наблюдаемое значение одного из них (van Buuren 2018, §3.4.1). Алгоритм на слайде – Algorithm 3.3 у ван Бурена (§3.4.2): β̂ и β̇ – по шагам norm (Algorithm 3.1); X⁽ᵏ⁾ = (1, ИМТ⁽ᵏ⁾); расстояние |X⁽ᵏ⁾β̂ − X⁽ⁱ⁾β̇| считается по строкам k с наблюдаемым САД; d кандидатов с наименьшим расстоянием, равенства – случайно; донор выбирается случайно. Для m импутаций процедура повторяется с новой выборкой β̇ и новым выбором донора; в MICE – для каждой неполной переменной на каждой итерации. Типы сопоставления (§3.4.2): Type 0 – β̂ и у доноров, и у строки с пропуском: неопределенность оценки β не учитывается, импутации improper; Type 1 – β̂ у доноров, β̇ у строки с пропуском; Type 2 – β̇ у обоих; Type 3 – две независимые выборки β. В mice по умолчанию Type 1: он лучше работает при малом числе предикторов (§3.4.4; аргумент matchtype). Число доноров (§3.4.3): d = 1 слишком мало – повторяется один и тот же донор; большое d (например, n/10) уменьшает повторы, но может вносить смещение; d = 5 в mice – компромисс (аргумент donors). Свойства (§3.4.1): импутации реалистичны – это значения, наблюдавшиеся у других; метод относительно устойчив к преобразованиям переменной, подходит для дискретных переменных, не дает значений вне наблюдаемого диапазона и менее уязвим к неверной спецификации модели. Подводные камни (§3.4.4): одни и те же доноры повторяются много раз – при малых выборках, при высокой доле пропусков, в областях, где пропусков больше, чем наблюдений. PMM не заменяет аккуратную модель импутации: нелинейности и взаимодействия субстантивной модели должны быть в модели импутации. Вывод ван Бурена (§3.4.5): PMM с d = 5 – метод mice по умолчанию для непрерывных данных и хороший универсальный метод; лучше работает на больших выборках, не экстраполирует и хуже интерполирует в разреженных областях. Рисунок: MAR-выборка сквозного примера. Строка i – пропуск САД при ИМТ = 30.00 (строка с ИМТ, ближайшим к 30). По полным парам β̂ = (73.67, 2.28); выборка β̇ = (71.24, 2.35), seed 20261166; предсказание X⁽ⁱ⁾β̇ = 141.6 (на рисунке не показано). Пять доноров – строки с ближайшими предсказаниями; при одном предикторе это строки с ближайшими ИМТ (29.73–29.94); их САД – 142.4, 143.8, 152.8, 158.3, 160.7. Выбран донор с САД 143.8 (красная точка) – это ẏ⁽ⁱ⁾. Скрытое значение – 124.3: импутация воспроизводит распределение, а не угадывает значение ячейки. При нескольких предикторах предсказание сводит их к одному числу – в этом смысл сопоставления по предсказанному среднему. В примерах курса использован norm: данные порождены нормальной моделью. Источник – van Buuren (2018), §3.4; сверено по онлайн-версии книги 2026-12-12 (в course-inputs/sources ее нет).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="rubin-rules-scalar" class="slide level2 compact">
 <h2>Rubin’s rules</h2>
@@ -3976,19 +3013,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 </div>
 </div>
 </div></div>
-<aside class="notes">
-<p>θ̂_ℓ и U_ℓ = SE²_ℓ – оценка и ее дисперсия в Ḋ_ℓ, ℓ = 1, …, m. У ван Бурена те же величины обозначены Q̂_ℓ, Q̄, Ū (у нас θ̂_ℓ, θ̄, W), B и T; дисперсию в отдельном Ḋ_ℓ он пишет Ū_ℓ (van Buuren 2018, §2.3.2, (2.16)–(2.20); Little, Rubin 2019, (10.12)–(10.14), с. 234; Carpenter et al.&nbsp;2023, с. 41; Enders 2022, с. 282–283). Связь с интегрированием по пропущенным значениям: θ̄ – среднее по выборкам Y_mis из f(Y_mis | Y_obs), закон повторных матожиданий (7); T – закон полной дисперсии (8): средняя дисперсия внутри Ḋ_ℓ (W) плюс дисперсия между Ḋ_ℓ (B) (van Buuren 2018, (2.15), (2.17); Little, Rubin 2019, (10.9)–(10.10), с. 233). Слагаемое B/m появляется потому, что θ̄ – среднее по конечному числу m наборов Ḋ_ℓ: его отличие от среднего по бесконечному числу наборов имеет дисперсию B/m (Rubin 1987, по van Buuren 2018, §2.3.2; Carpenter et al.&nbsp;2023, §2.5.2, с. 51). При m → ∞ оно исчезает. Одиночная импутация – это m = 1: B оценить нельзя, и в T остается только W – отсюда заниженные интервалы на слайдах 95% ДИ. Пример – тот же, что на слайдах Multiple imputation с MAR-выборкой сквозного примера (пропуски только в САД, до примера с общим паттерном): метод norm, m = 20, seed 20261160; параметр – μ_САД. В таблице – первые пять Ḋ_ℓ; итог – по всем 20. На рисунке красные отрезки – 95% ДИ по каждому Ḋ_ℓ (t, n − 1 степеней свободы, как будто данные полные), толстый красный – объединенный интервал по T (следующий слайд), тонкая черная вертикаль – истинное μ_САД = 135. Объединенный интервал шире интервалов отдельных Ḋ_ℓ: он учитывает разброс между ними.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="rubin-rules-scalar-2" class="slide level2 compact">
 <h2>Rubin’s rules</h2>
@@ -4012,19 +3036,6 @@ L(\theta;\color{#006CC2}{Y_{\mathrm{obs}}})={}&amp;\underbrace{\prod_{i:\,M^{(i)
 <p><span class="rr-label">95% ДИ</span></p>
 <p><span class="rr-value">134.00 – 136.08</span></p>
 </div>
-<aside class="notes">
-<p>Справа – значения для примера с предыдущего слайда: μ_САД, MAR-выборка, m = 20, seed 20261160. r – относительный прирост дисперсии из-за пропусков; λ – доля полной дисперсии, связанная с пропусками; r = λ / (1 − λ). Степени свободы ν_old по Rubin (1987) рассчитаны на большие выборки и могут превышать степени свободы полных данных. Поправка Barnard и Rubin (1999) при ν_com степенях свободы анализа полных данных: ν_obs = (ν_com + 1) / (ν_com + 3) × ν_com × (1 − λ), ν = ν_old × ν_obs / (ν_old + ν_obs); она ограничивает ν сверху величиной ν_com. В примере ν = 291 при ν_com = 999. Сами r, λ и γ – оценки по m наборам Ḋ_ℓ: при m = 20 дисперсия B между ними оценивается по 19 степеням свободы и заметно колеблется от одного набора импутаций к другому. В этой выборке λ = 0.20 – ниже средней λ по Monte Carlo (0.39; 3000 репликаций, seed 20261164); seed импутации 20261160 не подбирался. Поэтому и объединенный интервал здесь немного уже интервала ММП на той же выборке. λ – доля дисперсии, связанная с пропусками; ее часто ошибочно называют долей недостающей информации (van Buuren 2018, §2.3.5; у Little и Rubin 2019, с. 97 и 234, похожая величина названа FMI). Доля недостающей информации (fraction of missing information, FMI): γ = (r + 2/(ν + 3)) / (1 + r), ν – по Barnard и Rubin, как в mice (van Buuren 2018, (2.26)); у Carpenter et al.&nbsp;(2023, (2.7), с. 42) и Enders (2022, (7.18), с. 285) – с ν_old. В примере γ = 0.209. Относительная эффективность m импутаций по сравнению с бесконечным числом – (1 + γ/m)⁻¹ (Carpenter et al.&nbsp;2023, (2.28), с. 55): при γ = 0.2 и m = 5 она около 0.96, но для устойчивых стандартных ошибок и p-значений обычно берут больше импутаций: правило «m не меньше процента неполных строк» (White, Royston, Wood 2011; van Buuren 2018, §2.8; Carpenter et al.&nbsp;2023, §14.6, с. 368) и квадратичное правило von Hippel (2020). mice::pool() выводит ubar (W), b (B), t (T), riv (r), lambda (λ), fmi и df – степени свободы по Barnard и Rubin; сверка наших функций с mice::pool.scalar() – в tests/validate_mi.R. Условие нормальности: правила применяются к оценкам с приближенно нормальным распределением (van Buuren 2018, §2.4.1, §5.2). Корреляцию объединяют на шкале z Фишера (atanh); отношения шансов, относительные риски и отношения рисков – на шкале логарифма (van Buuren 2018, табл. 5.2). Стандартные отклонения ван Бурен относит к приближенно нормальным оценкам (§5.2.1); для дисперсии иногда рекомендуют логарифм (Carpenter et al. 2023, с. 49). В курсе SD объединяется простым средним. van Buuren (2018, §2.3–2.4), Barnard и Rubin (1999); формулы ν – также Enders (2022, (7.17)–(7.22)).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="rubin-rules-multivariate" class="slide level2 compact">
 <h2>Rubin’s rules</h2>
@@ -4044,19 +3055,6 @@ D_1=\frac{(\bar\theta-\theta_0)^{\top}\,\widetilde T^{-1}(\bar\theta-\theta_0)}{
 <div class="fragment rr-matrices">
 <p><span class="math display">\[\theta=(\beta_0,\beta_1):\quad \bar\theta=\begin{bmatrix}73.13\\2.300\end{bmatrix},\quad W=\begin{bmatrix}5.9242&amp;-0.2151\\-0.2151&amp;0.0080\end{bmatrix},\quad B=\begin{bmatrix}3.9063&amp;-0.1577\\-0.1577&amp;0.0064\end{bmatrix},\quad T=\begin{bmatrix}10.0258&amp;-0.3807\\-0.3807&amp;0.0147\end{bmatrix}\]</span></p>
 </div>
-<aside class="notes">
-<p>Многомерные правила: те же величины, но W, B, T – матрицы k × k. Отдельные компоненты объединяют скалярными правилами (диагональ матриц); совместные гипотезы так проверять нельзя: B оценивается по m наборам Ḋ_ℓ, ее ранг не больше m − 1, поэтому при малом m (k, сравнимом с m) она оценена неточно и может быть вырожденной – матрица T ненадежна для совместного теста. D1 (Li, Raghunathan, Rubin 1991) заменяет B на долю r̄ от W, то есть предполагает, что доля потерянной информации одинакова для всех компонент. Степени свободы ν1: при t = k(m − 1) &gt; 4 ν1 = 4 + (t − 4)[1 + (1 − 2/t)/r̄]², иначе ν1 = t(1 + 1/k)(1 + 1/r̄)²/2. При k = 1 D1 = t² – квадрат t-статистики скалярных правил (проверено в tests/validate_mi.R), но p-значения могут немного отличаться: степени свободы D1 считаются иначе (Enders 2022, с. 295). В mice::D1() статистика и r̄ те же, а степени свободы знаменателя при известных степенях свободы полных данных вычисляются с поправкой Reiter (2007). В mice D1(), D2(), D3() – обертки над mitml::testModels(); у D2() аргумент use = “wald” или “likelihood”. D2 (Li, Meng, Raghunathan, Rubin 1991) объединяет χ²-статистики (или p-значения) по Ḋ_ℓ – удобна, когда доступны только статистики; D3 (Meng, Rubin 1992) объединяет статистики отношения правдоподобий. Пример: θ = (β₀, β₁) модели САД ~ ИМТ на MAR-выборке, m = 20, seed 20261160; U_ℓ – vcov(lm()) по Ḋ_ℓ. Числовой пример D1 на слайде не приводим. van Buuren (2018, §5.3, (5.3)–(5.14)); Little, Rubin (2019, (10.17)–(10.23)); Carpenter et al. (2023, §2.5.3–2.5.4); Enders (2022, (7.33)–(7.44)).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="recommended-reading" class="slide level2">
 <h2>Рекомендуемая литература</h2>
@@ -4108,19 +3106,6 @@ D_1=\frac{(\bar\theta-\theta_0)^{\top}\,\widetilde T^{-1}(\bar\theta-\theta_0)}{
     </div>
   </div>
 </div>
-<aside class="notes">
-<p>Четыре источника, на которые опирается курс; список повторяет пост автора в Telegram-канале («Основные источники», 3 декабря 2026). Деление на вводные и более сложные – не объективный рейтинг, а опыт автора: две книги из второй группы ему самому даются очень трудно. Enders (2022) начинается с паттернов и механизмов пропусков, вспомогательных переменных, ad hoc методов и дизайнов с запланированными пропусками (planned missingness). Затем последовательно разбирает метод максимального правдоподобия – сначала для полных данных, потом с пропусками, – байесовское оценивание, множественную импутацию, иерархические данные с пропусками и модели для MNAR. Примеры – из психологии и социальных наук, но переносятся на биомедицину без труда. У книги есть сайт (https://www.appliedmissingdata.com/), а Jonathan Templin ведет по ней курс с примерами на R. van Buuren (2018) – автор пакета mice. Книга – о множественной импутации, прежде всего методом последовательных условных моделей (fully conditional specification, FCS), в частности с использованием алгоритма MICE. Книга очень утилитарная: как строить модель импутации, какие переменные в нее включать. Доступна бесплатно онлайн: https://stefvanbuuren.name/fimd/. Little и Rubin (2019) – книга авторов самой теории; отсюда определение пропуска на слайде 3. Книга плотная и формальная, предполагает уверенное владение математической статистикой. Философия авторов – «calibrated Bayes»: байесовский вывод с моделями, которые имеют хорошие фриквентистские свойства. Carpenter, Bartlett, Morris, Wood, Quartagno, Kenward (2023) – всесторонний и довольно формальный обзор множественной импутации: теория, нелинейные ассоциации, анализ выживаемости, разработка и валидация прогностических моделей, анализ чувствительности. Примеры – из медицины и социальных наук, в каждой главе есть упражнения. Книга особенно полезна для клинических исследований, но написана сжато и многое предполагает известным. Двое соавторов ведут блоги: The Stats Geek Jonathan Bartlett (https://thestatsgeek.com/) и Tim Morris (https://tpmorris.substack.com/).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 
 
