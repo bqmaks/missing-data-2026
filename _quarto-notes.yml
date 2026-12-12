@@ -1,0 +1,4 @@
+# Профиль notes (D140): сборка с заметками докладчика для локального показа.
+#   quarto preview index.qmd --to material-revealjs --profile notes
+# Для публикации не использовать.
+speaker-notes: true

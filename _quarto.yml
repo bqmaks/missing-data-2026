@@ -12,6 +12,11 @@ project:
     - data/**
 
 lang: ru
+# Заметки докладчика пока не публикуются (D140): фильтр удаляет ::: {.notes}
+# из сборки. Профиль notes (_quarto-notes.yml) возвращает их для локального показа.
+speaker-notes: false
+filters:
+  - filters/speaker-notes.lua
 format:
   material-revealjs:
     html-math-method:

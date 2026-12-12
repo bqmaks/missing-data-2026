@@ -32,6 +32,16 @@ quarto render index.qmd --to material-revealjs
 (обычно `http://127.0.0.1:8765/index.html`). Оставьте процесс preview запущенным.
 Так браузер получает HTML и все локальные ресурсы MathJax из одного каталога.
 Интерактивы требуют HTTP: открытие двойным щелчком (`file://`) блокирует ES-модули.
+Заметки докладчика пока не входят в сборку (D140): фильтр `filters/speaker-notes.lua`
+убирает блоки `::: {.notes}`, пока в `_quarto.yml` задано `speaker-notes: false`.
+Показ с заметками (клавиша S) – профиль `notes`:
+
+```bash
+quarto preview index.qmd --to material-revealjs --host 127.0.0.1 --port 8765 --profile notes
+```
+
+Для публикации собирать без профиля.
+
 Альтернативный просмотр уже собранных файлов:
 
 ```bash
