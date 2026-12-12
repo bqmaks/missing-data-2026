@@ -1,13 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="275" height="220" viewBox="0 0 275 220" role="img" aria-labelledby="mascot-title mascot-description">
   <title id="mascot-title">Мышь выглядывает из овального отверстия</title>
-  <desc id="mascot-description">Персонаж курса по пропущенным данным. Векторная перерисовка мыши с официального стикера mice авторства Jaden M. Walters: https://github.com/amices/mice/blob/master/man/figures/MICE_sticker_SMALL.png. Сохранены пропорции, поза, складки ушей, овальный нос и короткие лапки. Вместо черной обводки использован серый #858B94. Тело имеет непрерывный замкнутый контур. Кольцо за мышью: эллипс с обводкой 11.25 px, белый слой и #B61A51 с непрозрачностью 50%.</desc>
+  <desc id="mascot-description">Персонаж курса по пропущенным данным. Векторная перерисовка мыши с официального стикера mice авторства Jaden M. Walters: https://github.com/amices/mice/blob/master/man/figures/MICE_sticker_SMALL.png. Сохранены пропорции, поза, складки ушей, овальный нос и короткие лапки. Вместо черной обводки использован серый #858B94. Тело имеет непрерывный замкнутый контур. Кольцо – эллипс с обводкой 11.25 px, белый слой и #B61A51 с непрозрачностью 50%; оно лежит поверх тела, часть тела за передним ободом скрыта (мышь вылезает из отверстия); голова, уши, мордочка и лапки – поверх кольца.</desc>
   <g id="mascot-art">
-    <g id="mascot-ring" fill="none" stroke-width="11.25">
-      <ellipse id="mouse-hole-underlay" cx="169" cy="123" rx="88" ry="47" transform="rotate(-42 169 123)" stroke="#ffffff"/>
-      <ellipse id="mouse-hole" cx="169" cy="123" rx="88" ry="47" transform="rotate(-42 169 123)" stroke="#b61a51" stroke-opacity="0.5"/>
-    </g>
+    <defs>
+      <!-- Тело видно выше прямой через крайние левую и правую точки кольца и внутри отверстия;
+           срез лежит под полосой кольца. -->
+      <clipPath id="mascot-body-clip"><polygon points="0,0 275,0 275,67.60 0,211.33"/><ellipse cx="169" cy="123" rx="88" ry="47" transform="rotate(-42 169 123)"/></clipPath>
+    </defs>
     <g id="mascot-mouse" fill="#ffffff" stroke="#858b94" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path id="mascot-body" d="M140 102 C161 110 184 123 203 140 C205 145 205 151 202 157 C188 181 164 196 144 198 L130 190 C126 173 119 155 113 147 Z"/>
+      <path id="mascot-body" clip-path="url(#mascot-body-clip)" d="M140 102 C161 110 184 123 203 140 C205 145 205 151 202 157 C188 181 164 196 144 198 L130 190 C126 173 119 155 113 147 Z"/>
+      <!-- Кольцо поверх тела; голова, уши, мордочка и лапки – поверх кольца. -->
+      <g id="mascot-ring" fill="none" stroke-width="11.25">
+        <ellipse id="mouse-hole-underlay" cx="169" cy="123" rx="88" ry="47" transform="rotate(-42 169 123)" stroke="#ffffff"/>
+        <ellipse id="mouse-hole" cx="169" cy="123" rx="88" ry="47" transform="rotate(-42 169 123)" stroke="#b61a51" stroke-opacity="0.5"/>
+      </g>
       <g id="mascot-ears">
         <path id="mascot-ear-left" d="M68 64 C62 48 52 31 39 31 C25 28 15 49 16 69 C17 90 34 105 58 100 L63 82 Z"/>
         <path id="mascot-ear-left-fold" d="M40 32 C52 34 58 51 61 75 C58 82 57 88 58 94 C43 100 26 92 20 85" fill="none" stroke-width="1.65"/>

@@ -4,7 +4,7 @@
 По итогам интервью — одна презентация в порядке PPTX, плотные темы разделены.
 Порядок блока механизмов и простых методов изменен по D46–D50 (2026-11-26).
 В HTML **71 экран в показе**, включая титульный: первый блок – экраны 1–50,
-блок множественной импутации – 51–71 (2026-12-11, D105; порядок – D112; экран 53 – D113; слияния – D131); скрыты три слайда EM и пять
+блок множественной импутации – 51–70 (2026-12-11, D105; порядок – D112; экран 53 – D113; слияния – D131; «MICE и ММП» удален – D137); скрыты три слайда EM и пять
 слайдов литературы (D65, D105). Исходная выборка ИМТ–САД сохранена. Порядок строк блока ММП ниже
 отстал от `index.qmd`; актуальный порядок экранов – в [Session-handoff.md](Session-handoff.md).
 По D25 план занятия удален; определение и примеры разделены на слайды 3 и 4.
@@ -57,7 +57,8 @@
 | 39 | EM в двумерной модели: E-шаг добавляет условную дисперсию | `em-second-moment`, `em-convergence` |
 | 40 | Блок множественной импутации (порядок D112): цитата Рубина, перевод в заметках (D114); пример с общим паттерном и возрастом («General missingness pattern», D124; три диаграммы рассеяния пар переменных – D113); вспомогательная переменная (m-графы); правдоподобие общего паттерна; оценки CC, ML, ML+A; «Maximum likelihood estimation»: что дает теория и что мешает на практике (без EM) | `rubin-quote`, `general-dgp`, `general-scatter`, `aux-variable`, `general-likelihood`, `general-estimates`, `ml-limitations` |
 | 41 | От одиночной к множественной импутации; Impute – Analyze – Pool; два подхода JM и FCS; FCS на MAR-выборке – оценки и покрытие 95% ДИ на одном экране (D131) | `si-to-mi`, `mi-bridge`, `mi-approaches`, `mi-simple` |
-| – | Two models (substantive и imputation model); алгоритм MICE (1 экран, D131); итерации и трассы; MICE и ММП; FCS и FCS+A на общем паттерне и покрытие 95% ДИ; ММП и multiple imputation – два интеграла рядом; правила Рубина в конце показа – скалярный случай (2 экрана) и многомерный (D1) | `two-models`, `mice-algorithm`, `mice-iterations`, `mice-and-ml`, `general-mi`, `general-mi-coverage`, `mi-and-ml`, `rubin-rules-scalar`, `rubin-rules-scalar-2`, `rubin-rules-multivariate` |
+| – | Two models (substantive и imputation model); алгоритм MICE (1 экран, D131); итерации и трассы; FCS и FCS+A на общем паттерне и покрытие 95% ДИ; predictive mean matching (D138, вместо «ММП и multiple imputation»); правила Рубина в конце показа – скалярный случай (2 экрана) и многомерный (D1) | `two-models`, `mice-algorithm`, `mice-iterations`, `general-mi`, `general-mi-coverage`, `pmm`, `rubin-rules-scalar`, `rubin-rules-scalar-2`, `rubin-rules-multivariate` |
+| – | Рекомендуемая литература – последний экран показа: 4 книги по посту в Telegram-канале (D139) | `recommended-reading` |
 | 42 | Литература: книги, обзоры, руководства (скрыты) | `references-books`, `references-reviews` |
 | 43 | Литература: статьи (скрыты); множественная импутация – скрытый `references-mi` (D105) | `references-methods`, `references-likelihood`, `references-mi` |
 

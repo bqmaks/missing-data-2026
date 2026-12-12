@@ -227,6 +227,36 @@ mice_norm <- function(d, m = 20L, maxit = 10L, seed = NULL, keep_trace = FALSE) 
 # Анализ САД ~ ИМТ (и обратной регрессии) в каждой заполненной таблице и объединение.
 pool_mice <- function(imp) pool_pairs(lapply(imp$imputations, function(z) analyse_pair(z$BMI, z$SBP)))
 
+# --- PMM: иллюстрация выбора доноров (D138; FIMD §3.4.2, Algorithm 3.3, Type 1 – как в mice) ----
+# Одна строка i MAR-выборки с пропущенным САД – ИМТ ближе всего к bmi0. β̂ и β̇ – по строкам
+# с наблюдаемым САД, как в impute_norm() (тот же порядок выборок: χ², затем β̇; impute_norm()
+# не меняется, чтобы не сдвигать прежние расчеты). Расстояния |X⁽ᵏ⁾β̂ − X⁽ⁱ⁾β̇| по наблюдаемым
+# строкам k; d ближайших доноров (равенства – случайно); случайный донор; импутация – его
+# наблюдаемый САД. Только для рисунка слайда pmm, в таблицах и Monte Carlo не участвует.
+pmm_example <- function(ex, seed = 20261166L, d = 5L, bmi0 = 30) {
+  dat <- ex$observed$MAR; miss <- is.na(dat$SBP)
+  X <- cbind(1, dat$BMI); y <- dat$SBP
+  i <- which(miss)[which.min(abs(dat$BMI[miss] - bmi0))]
+  with_seed(seed, {
+    Xo <- X[!miss, , drop = FALSE]; qx <- qr(Xo)
+    beta_hat <- qr.coef(qx, y[!miss])
+    rss <- sum(qr.resid(qx, y[!miss])^2)
+    sigma2 <- rss / rchisq(1, nrow(Xo) - ncol(Xo))
+    beta_dot <- beta_hat + sqrt(sigma2) * backsolve(qr.R(qx), rnorm(ncol(Xo)))
+    obs <- which(!miss)
+    pred_obs <- drop(X[obs, , drop = FALSE] %*% beta_hat)
+    pred_i <- sum(X[i, ] * beta_dot)
+    dist <- abs(pred_obs - pred_i)
+    donors <- obs[order(dist, runif(length(dist)))[seq_len(d)]]
+    chosen <- donors[sample.int(d, 1L)]
+    list(row = i, bmi = dat$BMI[i], hidden = ex$complete$SBP[i], pred_i = pred_i,
+         beta_hat = beta_hat, beta_dot = beta_dot, sigma_dot = sqrt(sigma2),
+         donors = donors, donor_dist = dist[match(donors, obs)], chosen = chosen,
+         imputed = y[chosen], data = dat, miss = miss, hidden_all = ex$complete$SBP,
+         seed = seed, d = d, bmi0 = bmi0)
+  })
+}
+
 # --- ММП многомерной нормальной модели при произвольном паттерне --------------------------
 # Наблюдаемое log L: сумма по строкам логарифмов маргинальных плотностей наблюдаемых
 # переменных (интеграл по пропущенным – маргинальная нормальная плотность).

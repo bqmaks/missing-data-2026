@@ -112,6 +112,17 @@ if (has_mice) {
 }
 
 # 7. Monte Carlo (если файлы созданы): пересчет сводок из репликаций и контрольные свойства.
+# PMM (D138, рисунок слайда pmm): доноры – d наблюдаемых строк с наименьшим |X⁽ᵏ⁾β̂ − X⁽ⁱ⁾β̇|,
+# импутация – наблюдаемый САД одного из них; генератор сессии не сдвигается.
+rng_before <- .Random.seed
+pm <- pmm_example(ex)
+stopifnot(identical(.Random.seed, rng_before), is.na(pm$data$SBP[pm$row]), length(pm$donors) == pm$d,
+          all(!pm$miss[pm$donors]), pm$chosen %in% pm$donors, pm$imputed == pm$data$SBP[pm$chosen])
+obs <- which(!pm$miss)
+dist <- abs(drop(cbind(1, pm$data$BMI[obs]) %*% pm$beta_hat) - sum(c(1, pm$bmi) * pm$beta_dot))
+stopifnot(max(dist[match(pm$donors, obs)]) <= sort(dist)[pm$d] + 1e-12,
+          isTRUE(all.equal(unname(pm$beta_hat), unname(coef(lm(SBP ~ BMI, pm$data))))))
+
 check_mc <- function(prefix, n_methods) {
   s <- read.csv(file.path('data', paste0(prefix, '-summary.csv')))
   iv <- read.csv(file.path('data', paste0(prefix, '-intervals.csv')))
@@ -147,5 +158,5 @@ if (file.exists('data/mi-general-summary.csv')) {
 } else message('data/mi-general-*.csv нет: запустите scripts/generate_mi_simulation.R')
 
 cat('OK: data/ не изменены; пример с общим паттерном и истинные значения; ММП при общем паттерне;',
-    'правила Рубина (скалярные и D1); импутация norm и MICE;',
+    'правила Рубина (скалярные и D1); импутация norm и MICE; пример PMM;',
     if (has_mice) 'сверка с mice;' else 'mice не установлен;', 'Monte Carlo.\n')

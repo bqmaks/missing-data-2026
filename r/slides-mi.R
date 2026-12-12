@@ -150,6 +150,31 @@ plot_general_pairs <- function(mi) {
   }
 }
 
+# PMM (D138): MAR-выборка сквозного примера. Синие точки – полные пары (0.3), толстая синяя –
+# E(САД | ИМТ) по полным парам (β̂); серый пунктир – ИМТ строки i с пропущенным САД; крупные
+# синие точки – d доноров (ближайшие предсказания X⁽ᵏ⁾β̂ к X⁽ⁱ⁾β̇; при одном предикторе – ближайшие
+# ИМТ), выбранный донор красный: его наблюдаемый САД – импутация ẏ⁽ⁱ⁾. Предсказание X⁽ⁱ⁾β̇ не
+# рисуется: оно почти совпадает с САД двух доноров (число – в заметках). Rug: ИМТ синий
+# (наблюдается всегда), САД – синие наблюдаемые, красные пропуски на месте скрытых значений (D67).
+plot_pmm <- function(pm) {
+  old <- par(no.readonly = TRUE); on.exit(par(old))
+  d <- pm$data; miss <- pm$miss
+  blue <- course_colors[['observed']]; red <- course_colors[['imputed']]
+  par(mar = c(4.2, 4.7, .6, .7), mgp = c(2.8, .8, 0), family = 'sans', cex = 1.05, pty = 's')
+  plot(d$BMI, pm$hidden_all, type = 'n', xlab = 'ИМТ (кг/м²)', ylab = 'САД (мм рт. ст.)',
+       xlim = range(d$BMI) + c(-.4, .4), ylim = range(pm$hidden_all) + c(-3, 3), bty = 'l', las = 1)
+  grid(col = '#eeeeee')
+  points(d$BMI[!miss], d$SBP[!miss], pch = 16, cex = .65, col = adjustcolor(blue, .3))
+  rug(d$BMI, side = 1, ticksize = .025, lwd = .6, col = adjustcolor(blue, .35))
+  rug(d$SBP[!miss], side = 2, ticksize = .025, lwd = .6, col = adjustcolor(blue, .35))
+  rug(pm$hidden_all[miss], side = 2, ticksize = .025, lwd = .6, col = adjustcolor(red, .55))
+  abline(pm$beta_hat[1], pm$beta_hat[2], col = blue, lwd = estimate_lwd)
+  abline(v = pm$bmi, col = '#9AA1A9', lty = 2, lwd = 1.4)
+  other <- setdiff(pm$donors, pm$chosen)
+  points(d$BMI[other], d$SBP[other], pch = 21, cex = 1.8, lwd = 1.2, col = 'white', bg = blue)
+  points(d$BMI[pm$chosen], d$SBP[pm$chosen], pch = 21, cex = 1.9, lwd = 1.2, col = 'white', bg = red)
+}
+
 # Итерации MICE на примере с общим паттерном (keep_trace): верхний ряд – первая цепочка
 # после шага 0 и итераций 1, 2, maxit; нижний ряд – трассы всех m цепочек (тонкие линии, D131).
 plot_mice_iterations <- function(mi, show = c(0, 1, 2, 10)) {
